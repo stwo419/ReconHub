@@ -1,0 +1,40 @@
+// 1. 指定使用 proto3 语法，必须是文件的第一行非注释内容
+syntax = "proto3";
+
+// 2. 声明包名（命名空间），避免不同项目的命名冲突
+package taskProto;
+
+enum PbMsgType
+{
+    TASK_SUBMIT_REQ=0;      //message PbTaskInfo
+    TASK_SUBMIT_RESP=1;
+    PHOTO_SEND_REQ=2;
+    VIDEO_SEND_REQ=3;
+    TASK_SUBMIT_FINISH_REQ=4;
+}
+
+message PbMsgpackage
+{
+    PbMsgType msgtype=1;
+    bytes data=2; 
+}
+
+message PbTaskInfo      
+{
+    string task_id=1;
+    int32 state=2;
+    int32 input_type=3;
+    int32 sample_interval=4;
+    int32 quality_level=5;
+
+    string input_dir=6;
+    string work_dir=7;
+    string result_dir=8;
+    string log_file_path=9;
+
+    string create_time=10;
+    string finish_time=11;
+    string err_msg=12;
+}
+
+//message

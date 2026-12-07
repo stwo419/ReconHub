@@ -1,0 +1,73 @@
+#pragma once
+#include<sys/epoll.h>
+#include<iostream>
+#include <netinet/in.h>
+#include<stdio.h>
+#include<fcntl.h>
+#include<unistd.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include"./threadpool/threadPool.h"
+#include"./sqliteclass/sqlclass.h"
+#include"./protobuf/protobuf/taskProto.pb.h"
+#include <arpa/inet.h>
+#include<map>
+class epollserver;
+
+struct funcArgc
+{
+    int cfd;
+    epollserver *epserver;
+};
+
+struct taskfuncArgc:public funcArgc
+{
+    taskProto::PbMsgpackage pkage;
+    // int cfd;
+    // epollserver *epserver;
+};
+
+struct recvStatemechain
+{
+    std::string buf;
+    int fullsize;
+};
+
+class epollserver
+{
+public:
+    epollserver(int PORT);
+    ~epollserver();
+
+    void eventLoop();
+
+private:
+void epollCtlModOneshot(int cfd);
+//net
+    void setNonBlock(int &fd);
+    void connectNewclient();
+//任务函数
+    static void recvDataTask(void* argc);
+    static void recvInfoHandle(void* argc);
+
+    void task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
+    
+
+    TaskInfo messageTaskinfoToTaskinfo(taskProto::PbTaskInfo& pbti);
+    taskProto::PbTaskInfo taskinfoToMessageTaskinfo(TaskInfo& tttt);
+    bool clientExit(int cfd);
+    
+private:
+    int m_listenfd;
+    int m_epfd;
+    epoll_event events[256];
+
+//线程池
+    threadPool m_pool=10;
+
+//数据库
+    sqliteclass m_sqlite;
+//状态机
+    lockclass recvSMlock;
+    std::unordered_map<int,recvStatemechain> umRecvStatMechain;
+};
