@@ -31,6 +31,7 @@ struct recvStatemechain
 {
     std::string buf;
     int fullsize;
+    bool ifFullHead;//头接受完整为true
 };
 
 class epollserver
@@ -49,9 +50,10 @@ void epollCtlModOneshot(int cfd);
 //任务函数
     static void recvDataTask(void* argc);
     static void recvInfoHandle(void* argc);
+    void sendToClient(int cfd,taskProto::PbMsgpackage& pkage);
 
     void task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
-    
+    void recvPhoto(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);    
 
     TaskInfo messageTaskinfoToTaskinfo(taskProto::PbTaskInfo& pbti);
     taskProto::PbTaskInfo taskinfoToMessageTaskinfo(TaskInfo& tttt);
@@ -70,4 +72,5 @@ private:
 //状态机
     lockclass recvSMlock;
     std::unordered_map<int,recvStatemechain> umRecvStatMechain;
+    std::unordered_map<int,lockclass> umSendLocker;
 };

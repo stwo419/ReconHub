@@ -7,8 +7,8 @@ package taskProto;
 enum PbMsgType
 {
     TASK_SUBMIT_REQ=0;      //message PbTaskInfo
-    TASK_SUBMIT_RESP=1;
-    PHOTO_SEND_REQ=2;
+    TASK_SUBMIT_RESP=1; 
+    PHOTO_SEND_REQ=2;       //message pbPhotoInfo 
     VIDEO_SEND_REQ=3;
     TASK_SUBMIT_FINISH_REQ=4;
 }
@@ -37,4 +37,14 @@ message PbTaskInfo
     string err_msg=12;
 }
 
-//message
+message pbPhotoInfo 
+{
+    string task_id=1;
+    string photo_name=2;
+    uint32 photo_size=3;    //整张图片大小
+    uint32 photo_count=4;
+    uint32 photo_no=5;
+    uint32 photo_piece_count=6;
+    uint32 photo_piece_no=7;
+    bytes  data=8;
+}

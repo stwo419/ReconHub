@@ -13,9 +13,9 @@ struct TaskInfo
 {
     std::string task_id;//server   2026126_xxxxxx 后四位为时分秒
     int state;//server
-    int input_type;
-    int sample_interval;
-    int quality_level;
+    int input_type;//client
+    int sample_interval;//client
+    int quality_level;//client
 
     std::string input_dir;  //server
     std::string work_dir;   //server

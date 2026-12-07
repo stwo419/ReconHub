@@ -23,6 +23,10 @@ class PbTaskInfoDefaultTypeInternal {
  public:
   ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<PbTaskInfo> _instance;
 } _PbTaskInfo_default_instance_;
+class pbPhotoInfoDefaultTypeInternal {
+ public:
+  ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<pbPhotoInfo> _instance;
+} _pbPhotoInfo_default_instance_;
 }  // namespace taskProto
 static void InitDefaultsscc_info_PbMsgpackage_protobuf_2ftaskProto_2eproto() {
   GOOGLE_PROTOBUF_VERIFY_VERSION;
@@ -52,7 +56,21 @@ static void InitDefaultsscc_info_PbTaskInfo_protobuf_2ftaskProto_2eproto() {
 ::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_PbTaskInfo_protobuf_2ftaskProto_2eproto =
     {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_PbTaskInfo_protobuf_2ftaskProto_2eproto}, {}};
 
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_protobuf_2ftaskProto_2eproto[2];
+static void InitDefaultsscc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto() {
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+  {
+    void* ptr = &::taskProto::_pbPhotoInfo_default_instance_;
+    new (ptr) ::taskProto::pbPhotoInfo();
+    ::PROTOBUF_NAMESPACE_ID::internal::OnShutdownDestroyMessage(ptr);
+  }
+  ::taskProto::pbPhotoInfo::InitAsDefaultInstance();
+}
+
+::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto =
+    {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto}, {}};
+
+static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_protobuf_2ftaskProto_2eproto[3];
 static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_protobuf_2ftaskProto_2eproto[1];
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_protobuf_2ftaskProto_2eproto = nullptr;
 
@@ -81,15 +99,30 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_protobuf_2ftaskProto_2eproto::
   PROTOBUF_FIELD_OFFSET(::taskProto::PbTaskInfo, create_time_),
   PROTOBUF_FIELD_OFFSET(::taskProto::PbTaskInfo, finish_time_),
   PROTOBUF_FIELD_OFFSET(::taskProto::PbTaskInfo, err_msg_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, task_id_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_name_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_size_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_count_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_no_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_piece_count_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_piece_no_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, data_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, sizeof(::taskProto::PbMsgpackage)},
   { 7, -1, sizeof(::taskProto::PbTaskInfo)},
+  { 24, -1, sizeof(::taskProto::pbPhotoInfo)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::taskProto::_PbMsgpackage_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::taskProto::_PbTaskInfo_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::taskProto::_pbPhotoInfo_default_instance_),
 };
 
 const char descriptor_table_protodef_protobuf_2ftaskProto_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -102,23 +135,28 @@ const char descriptor_table_protodef_protobuf_2ftaskProto_2eproto[] PROTOBUF_SEC
   "\022\020\n\010work_dir\030\007 \001(\t\022\022\n\nresult_dir\030\010 \001(\t\022\025"
   "\n\rlog_file_path\030\t \001(\t\022\023\n\013create_time\030\n \001"
   "(\t\022\023\n\013finish_time\030\013 \001(\t\022\017\n\007err_msg\030\014 \001(\t"
-  "*z\n\tPbMsgType\022\023\n\017TASK_SUBMIT_REQ\020\000\022\024\n\020TA"
-  "SK_SUBMIT_RESP\020\001\022\022\n\016PHOTO_SEND_REQ\020\002\022\022\n\016"
-  "VIDEO_SEND_REQ\020\003\022\032\n\026TASK_SUBMIT_FINISH_R"
-  "EQ\020\004b\006proto3"
+  "\"\256\001\n\013pbPhotoInfo\022\017\n\007task_id\030\001 \001(\t\022\022\n\npho"
+  "to_name\030\002 \001(\t\022\022\n\nphoto_size\030\003 \001(\r\022\023\n\013pho"
+  "to_count\030\004 \001(\r\022\020\n\010photo_no\030\005 \001(\r\022\031\n\021phot"
+  "o_piece_count\030\006 \001(\r\022\026\n\016photo_piece_no\030\007 "
+  "\001(\r\022\014\n\004data\030\010 \001(\014*z\n\tPbMsgType\022\023\n\017TASK_S"
+  "UBMIT_REQ\020\000\022\024\n\020TASK_SUBMIT_RESP\020\001\022\022\n\016PHO"
+  "TO_SEND_REQ\020\002\022\022\n\016VIDEO_SEND_REQ\020\003\022\032\n\026TAS"
+  "K_SUBMIT_FINISH_REQ\020\004b\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_protobuf_2ftaskProto_2eproto_deps[1] = {
 };
-static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_protobuf_2ftaskProto_2eproto_sccs[2] = {
+static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_protobuf_2ftaskProto_2eproto_sccs[3] = {
   &scc_info_PbMsgpackage_protobuf_2ftaskProto_2eproto.base,
   &scc_info_PbTaskInfo_protobuf_2ftaskProto_2eproto.base,
+  &scc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto.base,
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_protobuf_2ftaskProto_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_protobuf_2ftaskProto_2eproto = {
-  false, false, descriptor_table_protodef_protobuf_2ftaskProto_2eproto, "protobuf/taskProto.proto", 492,
-  &descriptor_table_protobuf_2ftaskProto_2eproto_once, descriptor_table_protobuf_2ftaskProto_2eproto_sccs, descriptor_table_protobuf_2ftaskProto_2eproto_deps, 2, 0,
+  false, false, descriptor_table_protodef_protobuf_2ftaskProto_2eproto, "protobuf/taskProto.proto", 669,
+  &descriptor_table_protobuf_2ftaskProto_2eproto_once, descriptor_table_protobuf_2ftaskProto_2eproto_sccs, descriptor_table_protobuf_2ftaskProto_2eproto_deps, 3, 0,
   schemas, file_default_instances, TableStruct_protobuf_2ftaskProto_2eproto::offsets,
-  file_level_metadata_protobuf_2ftaskProto_2eproto, 2, file_level_enum_descriptors_protobuf_2ftaskProto_2eproto, file_level_service_descriptors_protobuf_2ftaskProto_2eproto,
+  file_level_metadata_protobuf_2ftaskProto_2eproto, 3, file_level_enum_descriptors_protobuf_2ftaskProto_2eproto, file_level_service_descriptors_protobuf_2ftaskProto_2eproto,
 };
 
 // Force running AddDescriptors() at dynamic initialization time.
@@ -956,6 +994,416 @@ void PbTaskInfo::InternalSwap(PbTaskInfo* other) {
 }
 
 
+// ===================================================================
+
+void pbPhotoInfo::InitAsDefaultInstance() {
+}
+class pbPhotoInfo::_Internal {
+ public:
+};
+
+pbPhotoInfo::pbPhotoInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:taskProto.pbPhotoInfo)
+}
+pbPhotoInfo::pbPhotoInfo(const pbPhotoInfo& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  task_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_task_id().empty()) {
+    task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_task_id(),
+      GetArena());
+  }
+  photo_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_photo_name().empty()) {
+    photo_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_photo_name(),
+      GetArena());
+  }
+  data_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_data().empty()) {
+    data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_data(),
+      GetArena());
+  }
+  ::memcpy(&photo_size_, &from.photo_size_,
+    static_cast<size_t>(reinterpret_cast<char*>(&photo_piece_no_) -
+    reinterpret_cast<char*>(&photo_size_)) + sizeof(photo_piece_no_));
+  // @@protoc_insertion_point(copy_constructor:taskProto.pbPhotoInfo)
+}
+
+void pbPhotoInfo::SharedCtor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto.base);
+  task_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  photo_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  data_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  ::memset(&photo_size_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&photo_piece_no_) -
+      reinterpret_cast<char*>(&photo_size_)) + sizeof(photo_piece_no_));
+}
+
+pbPhotoInfo::~pbPhotoInfo() {
+  // @@protoc_insertion_point(destructor:taskProto.pbPhotoInfo)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void pbPhotoInfo::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  task_id_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  photo_name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  data_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void pbPhotoInfo::ArenaDtor(void* object) {
+  pbPhotoInfo* _this = reinterpret_cast< pbPhotoInfo* >(object);
+  (void)_this;
+}
+void pbPhotoInfo::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void pbPhotoInfo::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+const pbPhotoInfo& pbPhotoInfo::default_instance() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&::scc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto.base);
+  return *internal_default_instance();
+}
+
+
+void pbPhotoInfo::Clear() {
+// @@protoc_insertion_point(message_clear_start:taskProto.pbPhotoInfo)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  task_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  photo_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  data_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::memset(&photo_size_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&photo_piece_no_) -
+      reinterpret_cast<char*>(&photo_size_)) + sizeof(photo_piece_no_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* pbPhotoInfo::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  ::PROTOBUF_NAMESPACE_ID::Arena* arena = GetArena(); (void)arena;
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // string task_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 10)) {
+          auto str = _internal_mutable_task_id();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "taskProto.pbPhotoInfo.task_id"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string photo_name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_photo_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "taskProto.pbPhotoInfo.photo_name"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint32 photo_size = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24)) {
+          photo_size_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint32 photo_count = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 32)) {
+          photo_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint32 photo_no = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 40)) {
+          photo_no_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint32 photo_piece_count = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 48)) {
+          photo_piece_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint32 photo_piece_no = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 56)) {
+          photo_piece_no_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // bytes data = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 66)) {
+          auto str = _internal_mutable_data();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* pbPhotoInfo::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:taskProto.pbPhotoInfo)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string task_id = 1;
+  if (this->task_id().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_task_id().data(), static_cast<int>(this->_internal_task_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "taskProto.pbPhotoInfo.task_id");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_task_id(), target);
+  }
+
+  // string photo_name = 2;
+  if (this->photo_name().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_photo_name().data(), static_cast<int>(this->_internal_photo_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "taskProto.pbPhotoInfo.photo_name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_photo_name(), target);
+  }
+
+  // uint32 photo_size = 3;
+  if (this->photo_size() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(3, this->_internal_photo_size(), target);
+  }
+
+  // uint32 photo_count = 4;
+  if (this->photo_count() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(4, this->_internal_photo_count(), target);
+  }
+
+  // uint32 photo_no = 5;
+  if (this->photo_no() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(5, this->_internal_photo_no(), target);
+  }
+
+  // uint32 photo_piece_count = 6;
+  if (this->photo_piece_count() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(6, this->_internal_photo_piece_count(), target);
+  }
+
+  // uint32 photo_piece_no = 7;
+  if (this->photo_piece_no() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(7, this->_internal_photo_piece_no(), target);
+  }
+
+  // bytes data = 8;
+  if (this->data().size() > 0) {
+    target = stream->WriteBytesMaybeAliased(
+        8, this->_internal_data(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:taskProto.pbPhotoInfo)
+  return target;
+}
+
+size_t pbPhotoInfo::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:taskProto.pbPhotoInfo)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string task_id = 1;
+  if (this->task_id().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_task_id());
+  }
+
+  // string photo_name = 2;
+  if (this->photo_name().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_photo_name());
+  }
+
+  // bytes data = 8;
+  if (this->data().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_data());
+  }
+
+  // uint32 photo_size = 3;
+  if (this->photo_size() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_photo_size());
+  }
+
+  // uint32 photo_count = 4;
+  if (this->photo_count() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_photo_count());
+  }
+
+  // uint32 photo_no = 5;
+  if (this->photo_no() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_photo_no());
+  }
+
+  // uint32 photo_piece_count = 6;
+  if (this->photo_piece_count() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_photo_piece_count());
+  }
+
+  // uint32 photo_piece_no = 7;
+  if (this->photo_piece_no() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_photo_piece_no());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void pbPhotoInfo::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:taskProto.pbPhotoInfo)
+  GOOGLE_DCHECK_NE(&from, this);
+  const pbPhotoInfo* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<pbPhotoInfo>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:taskProto.pbPhotoInfo)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:taskProto.pbPhotoInfo)
+    MergeFrom(*source);
+  }
+}
+
+void pbPhotoInfo::MergeFrom(const pbPhotoInfo& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:taskProto.pbPhotoInfo)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from.task_id().size() > 0) {
+    _internal_set_task_id(from._internal_task_id());
+  }
+  if (from.photo_name().size() > 0) {
+    _internal_set_photo_name(from._internal_photo_name());
+  }
+  if (from.data().size() > 0) {
+    _internal_set_data(from._internal_data());
+  }
+  if (from.photo_size() != 0) {
+    _internal_set_photo_size(from._internal_photo_size());
+  }
+  if (from.photo_count() != 0) {
+    _internal_set_photo_count(from._internal_photo_count());
+  }
+  if (from.photo_no() != 0) {
+    _internal_set_photo_no(from._internal_photo_no());
+  }
+  if (from.photo_piece_count() != 0) {
+    _internal_set_photo_piece_count(from._internal_photo_piece_count());
+  }
+  if (from.photo_piece_no() != 0) {
+    _internal_set_photo_piece_no(from._internal_photo_piece_no());
+  }
+}
+
+void pbPhotoInfo::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:taskProto.pbPhotoInfo)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void pbPhotoInfo::CopyFrom(const pbPhotoInfo& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:taskProto.pbPhotoInfo)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool pbPhotoInfo::IsInitialized() const {
+  return true;
+}
+
+void pbPhotoInfo::InternalSwap(pbPhotoInfo* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  task_id_.Swap(&other->task_id_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  photo_name_.Swap(&other->photo_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  data_.Swap(&other->data_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(pbPhotoInfo, photo_piece_no_)
+      + sizeof(pbPhotoInfo::photo_piece_no_)
+      - PROTOBUF_FIELD_OFFSET(pbPhotoInfo, photo_size_)>(
+          reinterpret_cast<char*>(&photo_size_),
+          reinterpret_cast<char*>(&other->photo_size_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata pbPhotoInfo::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace taskProto
 PROTOBUF_NAMESPACE_OPEN
@@ -964,6 +1412,9 @@ template<> PROTOBUF_NOINLINE ::taskProto::PbMsgpackage* Arena::CreateMaybeMessag
 }
 template<> PROTOBUF_NOINLINE ::taskProto::PbTaskInfo* Arena::CreateMaybeMessage< ::taskProto::PbTaskInfo >(Arena* arena) {
   return Arena::CreateMessageInternal< ::taskProto::PbTaskInfo >(arena);
+}
+template<> PROTOBUF_NOINLINE ::taskProto::pbPhotoInfo* Arena::CreateMaybeMessage< ::taskProto::pbPhotoInfo >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::taskProto::pbPhotoInfo >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

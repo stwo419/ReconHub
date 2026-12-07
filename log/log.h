@@ -14,6 +14,7 @@ public:
     log();
     ~log();
     bool writeLog(std::string location);
+    std::string getTimeYY_mm_dd();
 
     static bool writeTaskLog(const TaskInfo &t);
     static log* getInstance();

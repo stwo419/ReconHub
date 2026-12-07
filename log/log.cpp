@@ -3,11 +3,24 @@
 
     log::log(){this->m_errorPath="errorLog.txt";};
     log::~log(){};
-    bool log::writetime(int fd)
+    std::string log::getTimeYY_mm_dd()
     {
         time_t now=time(NULL);
-        char *buf=ctime(&now);
-        write(fd,buf,strlen(buf));
+        tm *tm=localtime(&now);
+        char buf[32];
+        snprintf(buf,sizeof(buf),
+                "%d-%d-%d %d:%d:%d",
+                tm->tm_year+1900,tm->tm_mon+1,tm->tm_mday,
+                tm->tm_hour,tm->tm_min,tm->tm_sec
+                );
+        std::string s(buf);
+        return s;
+    }
+    bool log::writetime(int fd)
+    {
+        std::string timenow=this->getTimeYY_mm_dd();
+        timenow+="\n";
+        write(fd,timenow.c_str(),timenow.length());
         return true;
     }
 
@@ -42,7 +55,7 @@
 
 bool log::writeTaskLog(const TaskInfo &t)
 {
-    std::string path="./taskResource/"+t.task_id+"/"+t.task_id+"_TaskLog.txt";
+    std::string path=t.log_file_path;
 
     int fd=open(path.c_str(),O_WRONLY|O_APPEND|O_CREAT,0644);
     if(fd<0)

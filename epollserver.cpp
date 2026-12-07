@@ -62,7 +62,10 @@ void epollserver::connectNewclient()
         recvStatemechain rr{};
         rr.fullsize=sizeof(int);
         rr.buf.clear();
+        rr.ifFullHead=false;
         this->umRecvStatMechain[cfd]=rr;
+        lockclass l;
+        umSendLocker[cfd]=l;
         this->recvSMlock.unlock();
 
         char ipbuf[INET_ADDRSTRLEN];
@@ -118,6 +121,8 @@ bool epollserver::clientExit(int cfd)
     recvSMlock.lock();
     auto it=this->umRecvStatMechain.find(cfd);
     this->umRecvStatMechain.erase(it);
+    auto itlock=umSendLocker.find(cfd);
+    this->umSendLocker.erase(itlock);
     recvSMlock.unlock();
 
     std::cout<<"客户端："<<cfd<<"  退出\n";
@@ -179,7 +184,7 @@ void epollserver::recvDataTask(void* argc)
         if(n>0)
         {
             statmechain.buf.append(cabuf,n);
-            if(statmechain.fullsize==sizeof(int)&&sizeof(int)==statmechain.buf.size())
+            if(statmechain.ifFullHead==false&&statmechain.fullsize==sizeof(int)&&sizeof(int)==statmechain.buf.size())
             {
                 int bagsize;
                 memcpy(&bagsize,statmechain.buf.data(),sizeof(int));
@@ -190,8 +195,9 @@ void epollserver::recvDataTask(void* argc)
                 
                 statmechain.buf.clear();
                 statmechain.fullsize=bagsize;
+                statmechain.ifFullHead=true;
             }
-            else if(statmechain.fullsize==statmechain.buf.size())
+            else if(statmechain.fullsize==statmechain.buf.size()&&statmechain.ifFullHead==true)
             {
                 taskProto::PbMsgpackage packge;
                 bool isok=packge.ParseFromString(statmechain.buf);
@@ -214,6 +220,7 @@ void epollserver::recvDataTask(void* argc)
 
                 statmechain.buf.clear();
                 statmechain.fullsize=sizeof(int);
+                statmechain.ifFullHead=false;
             }
 
         }
@@ -236,18 +243,61 @@ void epollserver::recvDataTask(void* argc)
     
     epserver->epollCtlModOneshot(cfd);
  }
+void epollserver::sendToClient(int cfd,taskProto::PbMsgpackage& pkage)
+{
+    umSendLocker[cfd].lock();
+    std::string bagfull;
+    std::string str=pkage.SerializeAsString();
+    const uint32_t pkageFull=str.size();
+    uint32_t netHead=htonl(pkageFull);
+    bagfull.append(reinterpret_cast<const char *>(&netHead),sizeof(netHead));
+    bagfull+=str;
+
+    ssize_t hassend=0;
+    while(hassend<bagfull.size())
+    {
+        int remain=bagfull.size()-hassend;
+        ssize_t n=send(cfd,bagfull.data()+hassend,remain,0);
+        if(n>=0)
+            hassend+=n;
+        else if(n==-1)
+        {
+            if(errno==EAGAIN)
+                continue;
+            else{
+            log::getInstance()->writeLog("send msg failed");
+            umSendLocker[cfd].unlock();
+            return;
+            }
+        }
+
+        if(hassend>=bagfull.size())
+            break;
+    }
+    umSendLocker[cfd].unlock();
+}
 
 void epollserver::task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
 {
     //先反序列化再执行sql最后创建相关文件夹
     taskProto::PbTaskInfo tsinfo;
-    if(false==tsinfo.ParseFromString(pkage.data()))
+    if(false==tsinfo.ParsePartialFromString(pkage.data()))
     {
         log::getInstance()->writeLog("task submit: Failed");
         return;
     }
     //创建好任务id
     TaskInfo t=epserver->messageTaskinfoToTaskinfo(tsinfo);
+    time_t now=time(NULL);
+    tm* tm=localtime(&now);
+    char buf[32];
+    snprintf(buf,sizeof(buf),
+            "%d%d%d_%d%d%d",
+            tm->tm_year+1900,tm->tm_mon+1,tm->tm_mday,
+            tm->tm_hour,tm->tm_min,tm->tm_sec
+            );
+    std::string id(buf);
+    t.task_id=id;
 
     //创建相关目录
     std::string tasMainPath="./taskResource/"+t.task_id;
@@ -277,24 +327,41 @@ void epollserver::task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver 
         log::getInstance()->writeLog("mkdir outPath:failed "+t.task_id);
         return;
     }
-
+    std::string timeYYMMDD=log::getInstance()->getTimeYY_mm_dd();
     
     t.state=taskState::TASK_WAITING;
     t.input_dir=taskInputPath;
     t.work_dir=taskTempPath;
     t.result_dir=taskOutPath;
     t.log_file_path="./taskResource/"+t.task_id+"/"+t.task_id+"_TaskLog.txt";
+    t.create_time=timeYYMMDD;
     if(false==epserver->m_sqlite.createTaskInfo(t))
     {
         log::getInstance()->writeLog("task submit:createTask falied"+t.task_id);
         return;
     }
-
-
+    //任务创建成果了给客户端回发一个任务创建成功的通知
+    taskProto::PbMsgpackage retupkage;
+    taskProto::PbTaskInfo retinfo=epserver->taskinfoToMessageTaskinfo(t);
+    std::string data=retinfo.SerializePartialAsString();
+    retupkage.set_msgtype(taskProto::PbMsgType::TASK_SUBMIT_RESP);
+    retupkage.set_data(data);
+    epserver->sendToClient(cfd,retupkage);
 }
     
+void epollserver::recvPhoto(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
+{
+    taskProto::pbPhotoInfo ph_info;
+    if(false==ph_info.ParsePartialFromString(pkage.data()))
+    {
+        log::getInstance()->writeLog("Photo recv failed");
+        return;
+    }
+    
+    
+}
 
- void epollserver::recvInfoHandle(void* argc)
+void epollserver::recvInfoHandle(void* argc)
  {
     taskfuncArgc* ptrtfa=reinterpret_cast<taskfuncArgc*>(argc);
     
@@ -310,7 +377,9 @@ void epollserver::task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver 
         case taskProto::PbMsgType::TASK_SUBMIT_REQ:
             epserver->task_submit(cfd,pkage,epserver);
             break;
-
+        case  taskProto::PbMsgType::PHOTO_SEND_REQ:
+            epserver->recvPhoto(cfd,pkage,epserver);
+            break;
         
         default:
             log::getInstance()->writeLog("no such messagetypu");
