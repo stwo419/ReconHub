@@ -1,0 +1,3 @@
+2026-12-9 
+    完成图片保存的函数，fstat查看fd下文件的状态，ftruncate改变fd的文件大小，
+    pwrite（fd，buf，size，offset）向fd里面偏移写数据

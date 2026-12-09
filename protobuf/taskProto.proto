@@ -44,7 +44,7 @@ message pbPhotoInfo
     uint32 photo_size=3;    //整张图片大小
     uint32 photo_count=4;
     uint32 photo_no=5;
-    uint32 photo_piece_count=6;
+    uint32 photo_piece_count=6; //单片图片最大为4096个byte
     uint32 photo_piece_no=7;
     bytes  data=8;
 }

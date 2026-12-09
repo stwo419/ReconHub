@@ -7,3 +7,4 @@ protobuf
 反序列化  parsefrom<datatype>
 
 只有包头才需要做htonl和ntohl，protobuf是不需要的，因为他序列化之后就是一串字节串
+

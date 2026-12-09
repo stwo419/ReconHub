@@ -198,7 +198,7 @@ std::vector<TaskInfo> sqliteclass::getAllTask()
     return res;
 }
 
-TaskInfo sqliteclass::selectById(std::string &task_id)
+TaskInfo sqliteclass::selectById(const std::string &task_id)
 {
     const char* cmd=R"(
                     select *

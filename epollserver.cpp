@@ -276,6 +276,26 @@ void epollserver::sendToClient(int cfd,taskProto::PbMsgpackage& pkage)
     }
     umSendLocker[cfd].unlock();
 }
+bool epollserver::pwriteToFile(int wfd,std::string &data,off_t &offset)
+{
+    int haswrite=0;
+    int full_size=data.size();
+    while(haswrite<full_size)
+    {
+        int remain=full_size-haswrite;
+        int n=pwrite(wfd,data.data()+haswrite,remain,offset+haswrite);
+        if(n>0)
+        {
+            haswrite+=n;
+        }
+        else
+        {
+            log::getInstance()->writeLog("pwrite failed:return value < 0");
+            return false;
+        }
+    }
+    return true;
+}
 
 void epollserver::task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
 {
@@ -354,11 +374,42 @@ void epollserver::recvPhoto(int cfd,taskProto::PbMsgpackage pkage,epollserver *e
     taskProto::pbPhotoInfo ph_info;
     if(false==ph_info.ParsePartialFromString(pkage.data()))
     {
-        log::getInstance()->writeLog("Photo recv failed");
+        log::getInstance()->writeLog("Photo recv failed:parse");
         return;
     }
-    
-    
+    std::string tid=ph_info.task_id();
+    TaskInfo task_info=epserver->m_sqlite.selectById(ph_info.task_id());
+    if(task_info.task_id.empty())
+    {
+        log::getInstance()->writeLog("Photo recv failed:select taskinfo from sqlite");
+        return;
+    }
+    std::string path=task_info.input_dir+"/"+ph_info.photo_name();
+
+    int wfd=open(path.c_str(),O_WRONLY|O_CREAT,0644);  
+    if(wfd<0)
+    {
+        log::getInstance()->writeLog("Photo recv failed(recvPhoto): file open error");
+        return;
+    }  
+    //检查文件大小是否合规，以便于图像片的插入
+    struct stat st;
+    fstat(wfd,&st);
+    if(st.st_size!=ph_info.photo_size())
+    {
+        off_t len=ph_info.photo_size();
+        ftruncate(wfd,len);
+    }
+    off_t offset=(ph_info.photo_piece_no()-1)*4096;
+    std::string data=ph_info.data();
+
+    if(false==pwriteToFile(wfd,data,offset))
+    {
+        close(wfd);
+        return;
+    }
+
+    close(wfd);
 }
 
 void epollserver::recvInfoHandle(void* argc)

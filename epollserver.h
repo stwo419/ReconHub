@@ -12,6 +12,7 @@
 #include"./protobuf/protobuf/taskProto.pb.h"
 #include <arpa/inet.h>
 #include<map>
+#include<sys/types.h>
 class epollserver;
 
 struct funcArgc
@@ -51,7 +52,9 @@ void epollCtlModOneshot(int cfd);
     static void recvDataTask(void* argc);
     static void recvInfoHandle(void* argc);
     void sendToClient(int cfd,taskProto::PbMsgpackage& pkage);
+    bool pwriteToFile(int wfd,std::string &data,off_t &offset);
 
+    //创建好所有的目录，再插入数据库
     void task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
     void recvPhoto(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);    
 

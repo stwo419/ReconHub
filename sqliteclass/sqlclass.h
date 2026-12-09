@@ -16,7 +16,7 @@ public:
     bool updateTaskInfo(std::string& task_id,int& state,
                         std::string& finish_time,std::string& err_msg);
 
-    TaskInfo selectById(std::string &task_id);
+    TaskInfo selectById(const std::string &task_id);
 
     std::vector<TaskInfo> getAllTask();
 
