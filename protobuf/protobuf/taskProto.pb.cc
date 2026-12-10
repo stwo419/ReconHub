@@ -27,6 +27,10 @@ class pbPhotoInfoDefaultTypeInternal {
  public:
   ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<pbPhotoInfo> _instance;
 } _pbPhotoInfo_default_instance_;
+class pbVideoInfoDefaultTypeInternal {
+ public:
+  ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<pbVideoInfo> _instance;
+} _pbVideoInfo_default_instance_;
 }  // namespace taskProto
 static void InitDefaultsscc_info_PbMsgpackage_protobuf_2ftaskProto_2eproto() {
   GOOGLE_PROTOBUF_VERIFY_VERSION;
@@ -70,7 +74,21 @@ static void InitDefaultsscc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto() {
 ::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto =
     {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto}, {}};
 
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_protobuf_2ftaskProto_2eproto[3];
+static void InitDefaultsscc_info_pbVideoInfo_protobuf_2ftaskProto_2eproto() {
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+  {
+    void* ptr = &::taskProto::_pbVideoInfo_default_instance_;
+    new (ptr) ::taskProto::pbVideoInfo();
+    ::PROTOBUF_NAMESPACE_ID::internal::OnShutdownDestroyMessage(ptr);
+  }
+  ::taskProto::pbVideoInfo::InitAsDefaultInstance();
+}
+
+::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_pbVideoInfo_protobuf_2ftaskProto_2eproto =
+    {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_pbVideoInfo_protobuf_2ftaskProto_2eproto}, {}};
+
+static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_protobuf_2ftaskProto_2eproto[4];
 static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_protobuf_2ftaskProto_2eproto[1];
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_protobuf_2ftaskProto_2eproto = nullptr;
 
@@ -112,17 +130,30 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_protobuf_2ftaskProto_2eproto::
   PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_piece_count_),
   PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, photo_piece_no_),
   PROTOBUF_FIELD_OFFSET(::taskProto::pbPhotoInfo, data_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbVideoInfo, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbVideoInfo, task_id_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbVideoInfo, video_name_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbVideoInfo, video_size_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbVideoInfo, video_piece_count_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbVideoInfo, video_piece_no_),
+  PROTOBUF_FIELD_OFFSET(::taskProto::pbVideoInfo, data_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, sizeof(::taskProto::PbMsgpackage)},
   { 7, -1, sizeof(::taskProto::PbTaskInfo)},
   { 24, -1, sizeof(::taskProto::pbPhotoInfo)},
+  { 37, -1, sizeof(::taskProto::pbVideoInfo)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::taskProto::_PbMsgpackage_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::taskProto::_PbTaskInfo_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::taskProto::_pbPhotoInfo_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::taskProto::_pbVideoInfo_default_instance_),
 };
 
 const char descriptor_table_protodef_protobuf_2ftaskProto_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -139,24 +170,29 @@ const char descriptor_table_protodef_protobuf_2ftaskProto_2eproto[] PROTOBUF_SEC
   "to_name\030\002 \001(\t\022\022\n\nphoto_size\030\003 \001(\r\022\023\n\013pho"
   "to_count\030\004 \001(\r\022\020\n\010photo_no\030\005 \001(\r\022\031\n\021phot"
   "o_piece_count\030\006 \001(\r\022\026\n\016photo_piece_no\030\007 "
-  "\001(\r\022\014\n\004data\030\010 \001(\014*z\n\tPbMsgType\022\023\n\017TASK_S"
-  "UBMIT_REQ\020\000\022\024\n\020TASK_SUBMIT_RESP\020\001\022\022\n\016PHO"
-  "TO_SEND_REQ\020\002\022\022\n\016VIDEO_SEND_REQ\020\003\022\032\n\026TAS"
-  "K_SUBMIT_FINISH_REQ\020\004b\006proto3"
+  "\001(\r\022\014\n\004data\030\010 \001(\014\"\207\001\n\013pbVideoInfo\022\017\n\007tas"
+  "k_id\030\001 \001(\t\022\022\n\nvideo_name\030\002 \001(\t\022\022\n\nvideo_"
+  "size\030\003 \001(\004\022\031\n\021video_piece_count\030\004 \001(\004\022\026\n"
+  "\016video_piece_no\030\005 \001(\004\022\014\n\004data\030\006 \001(\014*v\n\tP"
+  "bMsgType\022\023\n\017TASK_SUBMIT_REQ\020\000\022\024\n\020TASK_SU"
+  "BMIT_RESP\020\001\022\022\n\016PHOTO_SEND_REQ\020\002\022\022\n\016VIDEO"
+  "_SEND_REQ\020\003\022\026\n\022TASK_SUBMIT_FINISH\020\004b\006pro"
+  "to3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_protobuf_2ftaskProto_2eproto_deps[1] = {
 };
-static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_protobuf_2ftaskProto_2eproto_sccs[3] = {
+static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_protobuf_2ftaskProto_2eproto_sccs[4] = {
   &scc_info_PbMsgpackage_protobuf_2ftaskProto_2eproto.base,
   &scc_info_PbTaskInfo_protobuf_2ftaskProto_2eproto.base,
   &scc_info_pbPhotoInfo_protobuf_2ftaskProto_2eproto.base,
+  &scc_info_pbVideoInfo_protobuf_2ftaskProto_2eproto.base,
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_protobuf_2ftaskProto_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_protobuf_2ftaskProto_2eproto = {
-  false, false, descriptor_table_protodef_protobuf_2ftaskProto_2eproto, "protobuf/taskProto.proto", 669,
-  &descriptor_table_protobuf_2ftaskProto_2eproto_once, descriptor_table_protobuf_2ftaskProto_2eproto_sccs, descriptor_table_protobuf_2ftaskProto_2eproto_deps, 3, 0,
+  false, false, descriptor_table_protodef_protobuf_2ftaskProto_2eproto, "protobuf/taskProto.proto", 803,
+  &descriptor_table_protobuf_2ftaskProto_2eproto_once, descriptor_table_protobuf_2ftaskProto_2eproto_sccs, descriptor_table_protobuf_2ftaskProto_2eproto_deps, 4, 0,
   schemas, file_default_instances, TableStruct_protobuf_2ftaskProto_2eproto::offsets,
-  file_level_metadata_protobuf_2ftaskProto_2eproto, 3, file_level_enum_descriptors_protobuf_2ftaskProto_2eproto, file_level_service_descriptors_protobuf_2ftaskProto_2eproto,
+  file_level_metadata_protobuf_2ftaskProto_2eproto, 4, file_level_enum_descriptors_protobuf_2ftaskProto_2eproto, file_level_service_descriptors_protobuf_2ftaskProto_2eproto,
 };
 
 // Force running AddDescriptors() at dynamic initialization time.
@@ -1404,6 +1440,370 @@ void pbPhotoInfo::InternalSwap(pbPhotoInfo* other) {
 }
 
 
+// ===================================================================
+
+void pbVideoInfo::InitAsDefaultInstance() {
+}
+class pbVideoInfo::_Internal {
+ public:
+};
+
+pbVideoInfo::pbVideoInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:taskProto.pbVideoInfo)
+}
+pbVideoInfo::pbVideoInfo(const pbVideoInfo& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  task_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_task_id().empty()) {
+    task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_task_id(),
+      GetArena());
+  }
+  video_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_video_name().empty()) {
+    video_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_video_name(),
+      GetArena());
+  }
+  data_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_data().empty()) {
+    data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_data(),
+      GetArena());
+  }
+  ::memcpy(&video_size_, &from.video_size_,
+    static_cast<size_t>(reinterpret_cast<char*>(&video_piece_no_) -
+    reinterpret_cast<char*>(&video_size_)) + sizeof(video_piece_no_));
+  // @@protoc_insertion_point(copy_constructor:taskProto.pbVideoInfo)
+}
+
+void pbVideoInfo::SharedCtor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_pbVideoInfo_protobuf_2ftaskProto_2eproto.base);
+  task_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  video_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  data_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  ::memset(&video_size_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&video_piece_no_) -
+      reinterpret_cast<char*>(&video_size_)) + sizeof(video_piece_no_));
+}
+
+pbVideoInfo::~pbVideoInfo() {
+  // @@protoc_insertion_point(destructor:taskProto.pbVideoInfo)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void pbVideoInfo::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  task_id_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  video_name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  data_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void pbVideoInfo::ArenaDtor(void* object) {
+  pbVideoInfo* _this = reinterpret_cast< pbVideoInfo* >(object);
+  (void)_this;
+}
+void pbVideoInfo::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void pbVideoInfo::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+const pbVideoInfo& pbVideoInfo::default_instance() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&::scc_info_pbVideoInfo_protobuf_2ftaskProto_2eproto.base);
+  return *internal_default_instance();
+}
+
+
+void pbVideoInfo::Clear() {
+// @@protoc_insertion_point(message_clear_start:taskProto.pbVideoInfo)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  task_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  video_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  data_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::memset(&video_size_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&video_piece_no_) -
+      reinterpret_cast<char*>(&video_size_)) + sizeof(video_piece_no_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* pbVideoInfo::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  ::PROTOBUF_NAMESPACE_ID::Arena* arena = GetArena(); (void)arena;
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // string task_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 10)) {
+          auto str = _internal_mutable_task_id();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "taskProto.pbVideoInfo.task_id"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string video_name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_video_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "taskProto.pbVideoInfo.video_name"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 video_size = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24)) {
+          video_size_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 video_piece_count = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 32)) {
+          video_piece_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 video_piece_no = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 40)) {
+          video_piece_no_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // bytes data = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 50)) {
+          auto str = _internal_mutable_data();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* pbVideoInfo::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:taskProto.pbVideoInfo)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string task_id = 1;
+  if (this->task_id().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_task_id().data(), static_cast<int>(this->_internal_task_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "taskProto.pbVideoInfo.task_id");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_task_id(), target);
+  }
+
+  // string video_name = 2;
+  if (this->video_name().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_video_name().data(), static_cast<int>(this->_internal_video_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "taskProto.pbVideoInfo.video_name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_video_name(), target);
+  }
+
+  // uint64 video_size = 3;
+  if (this->video_size() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(3, this->_internal_video_size(), target);
+  }
+
+  // uint64 video_piece_count = 4;
+  if (this->video_piece_count() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(4, this->_internal_video_piece_count(), target);
+  }
+
+  // uint64 video_piece_no = 5;
+  if (this->video_piece_no() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(5, this->_internal_video_piece_no(), target);
+  }
+
+  // bytes data = 6;
+  if (this->data().size() > 0) {
+    target = stream->WriteBytesMaybeAliased(
+        6, this->_internal_data(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:taskProto.pbVideoInfo)
+  return target;
+}
+
+size_t pbVideoInfo::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:taskProto.pbVideoInfo)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string task_id = 1;
+  if (this->task_id().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_task_id());
+  }
+
+  // string video_name = 2;
+  if (this->video_name().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_video_name());
+  }
+
+  // bytes data = 6;
+  if (this->data().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_data());
+  }
+
+  // uint64 video_size = 3;
+  if (this->video_size() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_video_size());
+  }
+
+  // uint64 video_piece_count = 4;
+  if (this->video_piece_count() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_video_piece_count());
+  }
+
+  // uint64 video_piece_no = 5;
+  if (this->video_piece_no() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_video_piece_no());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void pbVideoInfo::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:taskProto.pbVideoInfo)
+  GOOGLE_DCHECK_NE(&from, this);
+  const pbVideoInfo* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<pbVideoInfo>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:taskProto.pbVideoInfo)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:taskProto.pbVideoInfo)
+    MergeFrom(*source);
+  }
+}
+
+void pbVideoInfo::MergeFrom(const pbVideoInfo& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:taskProto.pbVideoInfo)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from.task_id().size() > 0) {
+    _internal_set_task_id(from._internal_task_id());
+  }
+  if (from.video_name().size() > 0) {
+    _internal_set_video_name(from._internal_video_name());
+  }
+  if (from.data().size() > 0) {
+    _internal_set_data(from._internal_data());
+  }
+  if (from.video_size() != 0) {
+    _internal_set_video_size(from._internal_video_size());
+  }
+  if (from.video_piece_count() != 0) {
+    _internal_set_video_piece_count(from._internal_video_piece_count());
+  }
+  if (from.video_piece_no() != 0) {
+    _internal_set_video_piece_no(from._internal_video_piece_no());
+  }
+}
+
+void pbVideoInfo::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:taskProto.pbVideoInfo)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void pbVideoInfo::CopyFrom(const pbVideoInfo& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:taskProto.pbVideoInfo)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool pbVideoInfo::IsInitialized() const {
+  return true;
+}
+
+void pbVideoInfo::InternalSwap(pbVideoInfo* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  task_id_.Swap(&other->task_id_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  video_name_.Swap(&other->video_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  data_.Swap(&other->data_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(pbVideoInfo, video_piece_no_)
+      + sizeof(pbVideoInfo::video_piece_no_)
+      - PROTOBUF_FIELD_OFFSET(pbVideoInfo, video_size_)>(
+          reinterpret_cast<char*>(&video_size_),
+          reinterpret_cast<char*>(&other->video_size_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata pbVideoInfo::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace taskProto
 PROTOBUF_NAMESPACE_OPEN
@@ -1415,6 +1815,9 @@ template<> PROTOBUF_NOINLINE ::taskProto::PbTaskInfo* Arena::CreateMaybeMessage<
 }
 template<> PROTOBUF_NOINLINE ::taskProto::pbPhotoInfo* Arena::CreateMaybeMessage< ::taskProto::pbPhotoInfo >(Arena* arena) {
   return Arena::CreateMessageInternal< ::taskProto::pbPhotoInfo >(arena);
+}
+template<> PROTOBUF_NOINLINE ::taskProto::pbVideoInfo* Arena::CreateMaybeMessage< ::taskProto::pbVideoInfo >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::taskProto::pbVideoInfo >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

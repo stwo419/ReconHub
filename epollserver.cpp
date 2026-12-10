@@ -177,9 +177,9 @@ void epollserver::recvDataTask(void* argc)
     epserver->recvSMlock.unlock();
     while(true)
     {
-        char cabuf[1024];
+        char cabuf[4096];
         int remain=statmechain.fullsize-statmechain.buf.size();
-        ssize_t n=recv(cfd,cabuf,std::min(remain,1024),0);
+        ssize_t n=recv(cfd,cabuf,std::min(remain,4096),0);
         std::cout<<"\nremain:"<<remain<<std::endl;
         if(n>0)
         {
@@ -200,7 +200,7 @@ void epollserver::recvDataTask(void* argc)
             else if(statmechain.fullsize==statmechain.buf.size()&&statmechain.ifFullHead==true)
             {
                 taskProto::PbMsgpackage packge;
-                bool isok=packge.ParseFromString(statmechain.buf);
+                bool isok=packge.ParsePartialFromString(statmechain.buf);
                 if(!isok)
                 {
                     statmechain.buf.clear();
@@ -276,8 +276,8 @@ void epollserver::sendToClient(int cfd,taskProto::PbMsgpackage& pkage)
     }
     umSendLocker[cfd].unlock();
 }
-bool epollserver::pwriteToFile(int wfd,std::string &data,off_t &offset)
-{
+bool epollserver::pwriteFull(int wfd,const std::string &data,const off_t &offset)
+{   //offset为每个片偏移的头的位置
     int haswrite=0;
     int full_size=data.size();
     while(haswrite<full_size)
@@ -403,13 +403,61 @@ void epollserver::recvPhoto(int cfd,taskProto::PbMsgpackage pkage,epollserver *e
     off_t offset=(ph_info.photo_piece_no()-1)*4096;
     std::string data=ph_info.data();
 
-    if(false==pwriteToFile(wfd,data,offset))
+    if(false==pwriteFull(wfd,data,offset))
     {
         close(wfd);
         return;
     }
 
     close(wfd);
+}
+
+void epollserver::recvVideo(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
+{
+    taskProto::pbVideoInfo v_info;
+    if(false==v_info.ParsePartialFromString(pkage.data()))
+    {
+        log::getInstance()->writeLog("video recv failed:parse");
+        return;
+    }
+    std::string tid=v_info.task_id();
+    TaskInfo task_info=epserver->m_sqlite.selectById(tid);
+    if(task_info.task_id.empty())
+    {
+        log::getInstance()->writeLog("video recv failed:select taskinfo from sqlite");
+        return;
+    }
+    std::string path=task_info.input_dir+"/"+v_info.video_name();
+
+    int wfd=open(path.c_str(),O_WRONLY|O_CREAT|O_CLOEXEC,0644);  
+    if(wfd<0)
+    {
+        log::getInstance()->writeLog("video recv failed(recvPhoto): file open error");
+        return;
+    }  
+    //检查文件大小是否合规，以便于视频片的插入
+    struct stat st;
+    fstat(wfd,&st);
+    if(st.st_size!=v_info.video_size())
+    {
+        off_t len=v_info.video_size();
+        ftruncate(wfd,len);
+    }
+    off_t offset=(v_info.video_piece_no()-1)*4096;
+    std::string data=v_info.data();
+
+    if(false==pwriteFull(wfd,data,offset))
+    {
+        close(wfd);
+        return;
+    }
+
+    close(wfd);
+}
+
+void epollserver::task_submit_finish(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
+{   
+    
 }
 
 void epollserver::recvInfoHandle(void* argc)
@@ -431,9 +479,14 @@ void epollserver::recvInfoHandle(void* argc)
         case  taskProto::PbMsgType::PHOTO_SEND_REQ:
             epserver->recvPhoto(cfd,pkage,epserver);
             break;
-        
+        case  taskProto::PbMsgType::VIDEO_SEND_REQ:
+            epserver->recvVideo(cfd,pkage,epserver);
+            break;
+        case taskProto::PbMsgType::TASK_SUBMIT_FINISH:
+            epserver->task_submit_finish(cfd,pkage,epserver);
+            break;
         default:
-            log::getInstance()->writeLog("no such messagetypu");
+            log::getInstance()->writeLog("no such messagetype");
             break;
     }
     

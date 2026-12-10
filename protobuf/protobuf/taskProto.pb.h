@@ -48,7 +48,7 @@ struct TableStruct_protobuf_2ftaskProto_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxillaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[3]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[4]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -65,11 +65,15 @@ extern PbTaskInfoDefaultTypeInternal _PbTaskInfo_default_instance_;
 class pbPhotoInfo;
 class pbPhotoInfoDefaultTypeInternal;
 extern pbPhotoInfoDefaultTypeInternal _pbPhotoInfo_default_instance_;
+class pbVideoInfo;
+class pbVideoInfoDefaultTypeInternal;
+extern pbVideoInfoDefaultTypeInternal _pbVideoInfo_default_instance_;
 }  // namespace taskProto
 PROTOBUF_NAMESPACE_OPEN
 template<> ::taskProto::PbMsgpackage* Arena::CreateMaybeMessage<::taskProto::PbMsgpackage>(Arena*);
 template<> ::taskProto::PbTaskInfo* Arena::CreateMaybeMessage<::taskProto::PbTaskInfo>(Arena*);
 template<> ::taskProto::pbPhotoInfo* Arena::CreateMaybeMessage<::taskProto::pbPhotoInfo>(Arena*);
+template<> ::taskProto::pbVideoInfo* Arena::CreateMaybeMessage<::taskProto::pbVideoInfo>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace taskProto {
 
@@ -78,13 +82,13 @@ enum PbMsgType : int {
   TASK_SUBMIT_RESP = 1,
   PHOTO_SEND_REQ = 2,
   VIDEO_SEND_REQ = 3,
-  TASK_SUBMIT_FINISH_REQ = 4,
+  TASK_SUBMIT_FINISH = 4,
   PbMsgType_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::min(),
   PbMsgType_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::max()
 };
 bool PbMsgType_IsValid(int value);
 constexpr PbMsgType PbMsgType_MIN = TASK_SUBMIT_REQ;
-constexpr PbMsgType PbMsgType_MAX = TASK_SUBMIT_FINISH_REQ;
+constexpr PbMsgType PbMsgType_MAX = TASK_SUBMIT_FINISH;
 constexpr int PbMsgType_ARRAYSIZE = PbMsgType_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PbMsgType_descriptor();
@@ -910,6 +914,246 @@ class pbPhotoInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::uint32 photo_no_;
   ::PROTOBUF_NAMESPACE_ID::uint32 photo_piece_count_;
   ::PROTOBUF_NAMESPACE_ID::uint32 photo_piece_no_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_protobuf_2ftaskProto_2eproto;
+};
+// -------------------------------------------------------------------
+
+class pbVideoInfo PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:taskProto.pbVideoInfo) */ {
+ public:
+  inline pbVideoInfo() : pbVideoInfo(nullptr) {};
+  virtual ~pbVideoInfo();
+
+  pbVideoInfo(const pbVideoInfo& from);
+  pbVideoInfo(pbVideoInfo&& from) noexcept
+    : pbVideoInfo() {
+    *this = ::std::move(from);
+  }
+
+  inline pbVideoInfo& operator=(const pbVideoInfo& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline pbVideoInfo& operator=(pbVideoInfo&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const pbVideoInfo& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const pbVideoInfo* internal_default_instance() {
+    return reinterpret_cast<const pbVideoInfo*>(
+               &_pbVideoInfo_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    3;
+
+  friend void swap(pbVideoInfo& a, pbVideoInfo& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(pbVideoInfo* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(pbVideoInfo* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline pbVideoInfo* New() const final {
+    return CreateMaybeMessage<pbVideoInfo>(nullptr);
+  }
+
+  pbVideoInfo* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<pbVideoInfo>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const pbVideoInfo& from);
+  void MergeFrom(const pbVideoInfo& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(pbVideoInfo* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "taskProto.pbVideoInfo";
+  }
+  protected:
+  explicit pbVideoInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_protobuf_2ftaskProto_2eproto);
+    return ::descriptor_table_protobuf_2ftaskProto_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTaskIdFieldNumber = 1,
+    kVideoNameFieldNumber = 2,
+    kDataFieldNumber = 6,
+    kVideoSizeFieldNumber = 3,
+    kVideoPieceCountFieldNumber = 4,
+    kVideoPieceNoFieldNumber = 5,
+  };
+  // string task_id = 1;
+  void clear_task_id();
+  const std::string& task_id() const;
+  void set_task_id(const std::string& value);
+  void set_task_id(std::string&& value);
+  void set_task_id(const char* value);
+  void set_task_id(const char* value, size_t size);
+  std::string* mutable_task_id();
+  std::string* release_task_id();
+  void set_allocated_task_id(std::string* task_id);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_task_id();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_task_id(
+      std::string* task_id);
+  private:
+  const std::string& _internal_task_id() const;
+  void _internal_set_task_id(const std::string& value);
+  std::string* _internal_mutable_task_id();
+  public:
+
+  // string video_name = 2;
+  void clear_video_name();
+  const std::string& video_name() const;
+  void set_video_name(const std::string& value);
+  void set_video_name(std::string&& value);
+  void set_video_name(const char* value);
+  void set_video_name(const char* value, size_t size);
+  std::string* mutable_video_name();
+  std::string* release_video_name();
+  void set_allocated_video_name(std::string* video_name);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_video_name();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_video_name(
+      std::string* video_name);
+  private:
+  const std::string& _internal_video_name() const;
+  void _internal_set_video_name(const std::string& value);
+  std::string* _internal_mutable_video_name();
+  public:
+
+  // bytes data = 6;
+  void clear_data();
+  const std::string& data() const;
+  void set_data(const std::string& value);
+  void set_data(std::string&& value);
+  void set_data(const char* value);
+  void set_data(const void* value, size_t size);
+  std::string* mutable_data();
+  std::string* release_data();
+  void set_allocated_data(std::string* data);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_data();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_data(
+      std::string* data);
+  private:
+  const std::string& _internal_data() const;
+  void _internal_set_data(const std::string& value);
+  std::string* _internal_mutable_data();
+  public:
+
+  // uint64 video_size = 3;
+  void clear_video_size();
+  ::PROTOBUF_NAMESPACE_ID::uint64 video_size() const;
+  void set_video_size(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_video_size() const;
+  void _internal_set_video_size(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 video_piece_count = 4;
+  void clear_video_piece_count();
+  ::PROTOBUF_NAMESPACE_ID::uint64 video_piece_count() const;
+  void set_video_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_video_piece_count() const;
+  void _internal_set_video_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 video_piece_no = 5;
+  void clear_video_piece_no();
+  ::PROTOBUF_NAMESPACE_ID::uint64 video_piece_no() const;
+  void set_video_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_video_piece_no() const;
+  void _internal_set_video_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:taskProto.pbVideoInfo)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr task_id_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr video_name_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr data_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 video_size_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 video_piece_count_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 video_piece_no_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_protobuf_2ftaskProto_2eproto;
 };
@@ -2104,9 +2348,318 @@ inline void pbPhotoInfo::unsafe_arena_set_allocated_data(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbPhotoInfo.data)
 }
 
+// -------------------------------------------------------------------
+
+// pbVideoInfo
+
+// string task_id = 1;
+inline void pbVideoInfo::clear_task_id() {
+  task_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& pbVideoInfo::task_id() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbVideoInfo.task_id)
+  return _internal_task_id();
+}
+inline void pbVideoInfo::set_task_id(const std::string& value) {
+  _internal_set_task_id(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbVideoInfo.task_id)
+}
+inline std::string* pbVideoInfo::mutable_task_id() {
+  // @@protoc_insertion_point(field_mutable:taskProto.pbVideoInfo.task_id)
+  return _internal_mutable_task_id();
+}
+inline const std::string& pbVideoInfo::_internal_task_id() const {
+  return task_id_.Get();
+}
+inline void pbVideoInfo::_internal_set_task_id(const std::string& value) {
+  
+  task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void pbVideoInfo::set_task_id(std::string&& value) {
+  
+  task_id_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:taskProto.pbVideoInfo.task_id)
+}
+inline void pbVideoInfo::set_task_id(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:taskProto.pbVideoInfo.task_id)
+}
+inline void pbVideoInfo::set_task_id(const char* value,
+    size_t size) {
+  
+  task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:taskProto.pbVideoInfo.task_id)
+}
+inline std::string* pbVideoInfo::_internal_mutable_task_id() {
+  
+  return task_id_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* pbVideoInfo::release_task_id() {
+  // @@protoc_insertion_point(field_release:taskProto.pbVideoInfo.task_id)
+  return task_id_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void pbVideoInfo::set_allocated_task_id(std::string* task_id) {
+  if (task_id != nullptr) {
+    
+  } else {
+    
+  }
+  task_id_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), task_id,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:taskProto.pbVideoInfo.task_id)
+}
+inline std::string* pbVideoInfo::unsafe_arena_release_task_id() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:taskProto.pbVideoInfo.task_id)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return task_id_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void pbVideoInfo::unsafe_arena_set_allocated_task_id(
+    std::string* task_id) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (task_id != nullptr) {
+    
+  } else {
+    
+  }
+  task_id_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      task_id, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbVideoInfo.task_id)
+}
+
+// string video_name = 2;
+inline void pbVideoInfo::clear_video_name() {
+  video_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& pbVideoInfo::video_name() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbVideoInfo.video_name)
+  return _internal_video_name();
+}
+inline void pbVideoInfo::set_video_name(const std::string& value) {
+  _internal_set_video_name(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbVideoInfo.video_name)
+}
+inline std::string* pbVideoInfo::mutable_video_name() {
+  // @@protoc_insertion_point(field_mutable:taskProto.pbVideoInfo.video_name)
+  return _internal_mutable_video_name();
+}
+inline const std::string& pbVideoInfo::_internal_video_name() const {
+  return video_name_.Get();
+}
+inline void pbVideoInfo::_internal_set_video_name(const std::string& value) {
+  
+  video_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void pbVideoInfo::set_video_name(std::string&& value) {
+  
+  video_name_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:taskProto.pbVideoInfo.video_name)
+}
+inline void pbVideoInfo::set_video_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  video_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:taskProto.pbVideoInfo.video_name)
+}
+inline void pbVideoInfo::set_video_name(const char* value,
+    size_t size) {
+  
+  video_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:taskProto.pbVideoInfo.video_name)
+}
+inline std::string* pbVideoInfo::_internal_mutable_video_name() {
+  
+  return video_name_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* pbVideoInfo::release_video_name() {
+  // @@protoc_insertion_point(field_release:taskProto.pbVideoInfo.video_name)
+  return video_name_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void pbVideoInfo::set_allocated_video_name(std::string* video_name) {
+  if (video_name != nullptr) {
+    
+  } else {
+    
+  }
+  video_name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), video_name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:taskProto.pbVideoInfo.video_name)
+}
+inline std::string* pbVideoInfo::unsafe_arena_release_video_name() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:taskProto.pbVideoInfo.video_name)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return video_name_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void pbVideoInfo::unsafe_arena_set_allocated_video_name(
+    std::string* video_name) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (video_name != nullptr) {
+    
+  } else {
+    
+  }
+  video_name_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      video_name, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbVideoInfo.video_name)
+}
+
+// uint64 video_size = 3;
+inline void pbVideoInfo::clear_video_size() {
+  video_size_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbVideoInfo::_internal_video_size() const {
+  return video_size_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbVideoInfo::video_size() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbVideoInfo.video_size)
+  return _internal_video_size();
+}
+inline void pbVideoInfo::_internal_set_video_size(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  video_size_ = value;
+}
+inline void pbVideoInfo::set_video_size(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_video_size(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbVideoInfo.video_size)
+}
+
+// uint64 video_piece_count = 4;
+inline void pbVideoInfo::clear_video_piece_count() {
+  video_piece_count_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbVideoInfo::_internal_video_piece_count() const {
+  return video_piece_count_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbVideoInfo::video_piece_count() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbVideoInfo.video_piece_count)
+  return _internal_video_piece_count();
+}
+inline void pbVideoInfo::_internal_set_video_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  video_piece_count_ = value;
+}
+inline void pbVideoInfo::set_video_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_video_piece_count(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbVideoInfo.video_piece_count)
+}
+
+// uint64 video_piece_no = 5;
+inline void pbVideoInfo::clear_video_piece_no() {
+  video_piece_no_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbVideoInfo::_internal_video_piece_no() const {
+  return video_piece_no_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbVideoInfo::video_piece_no() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbVideoInfo.video_piece_no)
+  return _internal_video_piece_no();
+}
+inline void pbVideoInfo::_internal_set_video_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  video_piece_no_ = value;
+}
+inline void pbVideoInfo::set_video_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_video_piece_no(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbVideoInfo.video_piece_no)
+}
+
+// bytes data = 6;
+inline void pbVideoInfo::clear_data() {
+  data_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& pbVideoInfo::data() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbVideoInfo.data)
+  return _internal_data();
+}
+inline void pbVideoInfo::set_data(const std::string& value) {
+  _internal_set_data(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbVideoInfo.data)
+}
+inline std::string* pbVideoInfo::mutable_data() {
+  // @@protoc_insertion_point(field_mutable:taskProto.pbVideoInfo.data)
+  return _internal_mutable_data();
+}
+inline const std::string& pbVideoInfo::_internal_data() const {
+  return data_.Get();
+}
+inline void pbVideoInfo::_internal_set_data(const std::string& value) {
+  
+  data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void pbVideoInfo::set_data(std::string&& value) {
+  
+  data_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:taskProto.pbVideoInfo.data)
+}
+inline void pbVideoInfo::set_data(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:taskProto.pbVideoInfo.data)
+}
+inline void pbVideoInfo::set_data(const void* value,
+    size_t size) {
+  
+  data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:taskProto.pbVideoInfo.data)
+}
+inline std::string* pbVideoInfo::_internal_mutable_data() {
+  
+  return data_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* pbVideoInfo::release_data() {
+  // @@protoc_insertion_point(field_release:taskProto.pbVideoInfo.data)
+  return data_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void pbVideoInfo::set_allocated_data(std::string* data) {
+  if (data != nullptr) {
+    
+  } else {
+    
+  }
+  data_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), data,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:taskProto.pbVideoInfo.data)
+}
+inline std::string* pbVideoInfo::unsafe_arena_release_data() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:taskProto.pbVideoInfo.data)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return data_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void pbVideoInfo::unsafe_arena_set_allocated_data(
+    std::string* data) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (data != nullptr) {
+    
+  } else {
+    
+  }
+  data_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      data, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbVideoInfo.data)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

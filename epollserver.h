@@ -52,12 +52,14 @@ void epollCtlModOneshot(int cfd);
     static void recvDataTask(void* argc);
     static void recvInfoHandle(void* argc);
     void sendToClient(int cfd,taskProto::PbMsgpackage& pkage);
-    bool pwriteToFile(int wfd,std::string &data,off_t &offset);
+    bool pwriteFull(int wfd,const std::string &data,const off_t &offset);
 
     //创建好所有的目录，再插入数据库
     void task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
     void recvPhoto(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);    
-
+    void recvVideo(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);    
+    void task_submit_finish(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
+   
     TaskInfo messageTaskinfoToTaskinfo(taskProto::PbTaskInfo& pbti);
     taskProto::PbTaskInfo taskinfoToMessageTaskinfo(TaskInfo& tttt);
     bool clientExit(int cfd);
