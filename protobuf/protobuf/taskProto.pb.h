@@ -48,7 +48,7 @@ struct TableStruct_protobuf_2ftaskProto_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxillaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[4]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[6]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -62,9 +62,15 @@ extern PbMsgpackageDefaultTypeInternal _PbMsgpackage_default_instance_;
 class PbTaskInfo;
 class PbTaskInfoDefaultTypeInternal;
 extern PbTaskInfoDefaultTypeInternal _PbTaskInfo_default_instance_;
+class pbGetModel;
+class pbGetModelDefaultTypeInternal;
+extern pbGetModelDefaultTypeInternal _pbGetModel_default_instance_;
 class pbPhotoInfo;
 class pbPhotoInfoDefaultTypeInternal;
 extern pbPhotoInfoDefaultTypeInternal _pbPhotoInfo_default_instance_;
+class pbRefreashList;
+class pbRefreashListDefaultTypeInternal;
+extern pbRefreashListDefaultTypeInternal _pbRefreashList_default_instance_;
 class pbVideoInfo;
 class pbVideoInfoDefaultTypeInternal;
 extern pbVideoInfoDefaultTypeInternal _pbVideoInfo_default_instance_;
@@ -72,7 +78,9 @@ extern pbVideoInfoDefaultTypeInternal _pbVideoInfo_default_instance_;
 PROTOBUF_NAMESPACE_OPEN
 template<> ::taskProto::PbMsgpackage* Arena::CreateMaybeMessage<::taskProto::PbMsgpackage>(Arena*);
 template<> ::taskProto::PbTaskInfo* Arena::CreateMaybeMessage<::taskProto::PbTaskInfo>(Arena*);
+template<> ::taskProto::pbGetModel* Arena::CreateMaybeMessage<::taskProto::pbGetModel>(Arena*);
 template<> ::taskProto::pbPhotoInfo* Arena::CreateMaybeMessage<::taskProto::pbPhotoInfo>(Arena*);
+template<> ::taskProto::pbRefreashList* Arena::CreateMaybeMessage<::taskProto::pbRefreashList>(Arena*);
 template<> ::taskProto::pbVideoInfo* Arena::CreateMaybeMessage<::taskProto::pbVideoInfo>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace taskProto {
@@ -83,12 +91,19 @@ enum PbMsgType : int {
   PHOTO_SEND_REQ = 2,
   VIDEO_SEND_REQ = 3,
   TASK_SUBMIT_FINISH = 4,
+  REFREASH_TASK0_LIST_REQ = 5,
+  REFREASH_MODEL_LIST_REQ = 6,
+  REFREASH_TASK0_LIST_RESP = 7,
+  REFREASH_MODEL_LIST_RESP = 8,
+  GET_MODEL_REQ = 9,
+  GET_MODEL_RESP = 10,
+  Get_MODEL_FINISH = 11,
   PbMsgType_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::min(),
   PbMsgType_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::max()
 };
 bool PbMsgType_IsValid(int value);
 constexpr PbMsgType PbMsgType_MIN = TASK_SUBMIT_REQ;
-constexpr PbMsgType PbMsgType_MAX = TASK_SUBMIT_FINISH;
+constexpr PbMsgType PbMsgType_MAX = Get_MODEL_FINISH;
 constexpr int PbMsgType_ARRAYSIZE = PbMsgType_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PbMsgType_descriptor();
@@ -1154,6 +1169,398 @@ class pbVideoInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::uint64 video_size_;
   ::PROTOBUF_NAMESPACE_ID::uint64 video_piece_count_;
   ::PROTOBUF_NAMESPACE_ID::uint64 video_piece_no_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_protobuf_2ftaskProto_2eproto;
+};
+// -------------------------------------------------------------------
+
+class pbRefreashList PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:taskProto.pbRefreashList) */ {
+ public:
+  inline pbRefreashList() : pbRefreashList(nullptr) {};
+  virtual ~pbRefreashList();
+
+  pbRefreashList(const pbRefreashList& from);
+  pbRefreashList(pbRefreashList&& from) noexcept
+    : pbRefreashList() {
+    *this = ::std::move(from);
+  }
+
+  inline pbRefreashList& operator=(const pbRefreashList& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline pbRefreashList& operator=(pbRefreashList&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const pbRefreashList& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const pbRefreashList* internal_default_instance() {
+    return reinterpret_cast<const pbRefreashList*>(
+               &_pbRefreashList_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    4;
+
+  friend void swap(pbRefreashList& a, pbRefreashList& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(pbRefreashList* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(pbRefreashList* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline pbRefreashList* New() const final {
+    return CreateMaybeMessage<pbRefreashList>(nullptr);
+  }
+
+  pbRefreashList* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<pbRefreashList>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const pbRefreashList& from);
+  void MergeFrom(const pbRefreashList& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(pbRefreashList* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "taskProto.pbRefreashList";
+  }
+  protected:
+  explicit pbRefreashList(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_protobuf_2ftaskProto_2eproto);
+    return ::descriptor_table_protobuf_2ftaskProto_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTaskIdFieldNumber = 1,
+  };
+  // repeated string task_id = 1;
+  int task_id_size() const;
+  private:
+  int _internal_task_id_size() const;
+  public:
+  void clear_task_id();
+  const std::string& task_id(int index) const;
+  std::string* mutable_task_id(int index);
+  void set_task_id(int index, const std::string& value);
+  void set_task_id(int index, std::string&& value);
+  void set_task_id(int index, const char* value);
+  void set_task_id(int index, const char* value, size_t size);
+  std::string* add_task_id();
+  void add_task_id(const std::string& value);
+  void add_task_id(std::string&& value);
+  void add_task_id(const char* value);
+  void add_task_id(const char* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& task_id() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_task_id();
+  private:
+  const std::string& _internal_task_id(int index) const;
+  std::string* _internal_add_task_id();
+  public:
+
+  // @@protoc_insertion_point(class_scope:taskProto.pbRefreashList)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> task_id_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_protobuf_2ftaskProto_2eproto;
+};
+// -------------------------------------------------------------------
+
+class pbGetModel PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:taskProto.pbGetModel) */ {
+ public:
+  inline pbGetModel() : pbGetModel(nullptr) {};
+  virtual ~pbGetModel();
+
+  pbGetModel(const pbGetModel& from);
+  pbGetModel(pbGetModel&& from) noexcept
+    : pbGetModel() {
+    *this = ::std::move(from);
+  }
+
+  inline pbGetModel& operator=(const pbGetModel& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline pbGetModel& operator=(pbGetModel&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const pbGetModel& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const pbGetModel* internal_default_instance() {
+    return reinterpret_cast<const pbGetModel*>(
+               &_pbGetModel_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    5;
+
+  friend void swap(pbGetModel& a, pbGetModel& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(pbGetModel* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(pbGetModel* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline pbGetModel* New() const final {
+    return CreateMaybeMessage<pbGetModel>(nullptr);
+  }
+
+  pbGetModel* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<pbGetModel>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const pbGetModel& from);
+  void MergeFrom(const pbGetModel& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(pbGetModel* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "taskProto.pbGetModel";
+  }
+  protected:
+  explicit pbGetModel(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_protobuf_2ftaskProto_2eproto);
+    return ::descriptor_table_protobuf_2ftaskProto_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTaskIdFieldNumber = 1,
+    kModelNameFieldNumber = 2,
+    kDataFieldNumber = 6,
+    kModelSizeFieldNumber = 3,
+    kModelPieceCountFieldNumber = 4,
+    kModelPieceNoFieldNumber = 5,
+  };
+  // string task_id = 1;
+  void clear_task_id();
+  const std::string& task_id() const;
+  void set_task_id(const std::string& value);
+  void set_task_id(std::string&& value);
+  void set_task_id(const char* value);
+  void set_task_id(const char* value, size_t size);
+  std::string* mutable_task_id();
+  std::string* release_task_id();
+  void set_allocated_task_id(std::string* task_id);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_task_id();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_task_id(
+      std::string* task_id);
+  private:
+  const std::string& _internal_task_id() const;
+  void _internal_set_task_id(const std::string& value);
+  std::string* _internal_mutable_task_id();
+  public:
+
+  // string model_name = 2;
+  void clear_model_name();
+  const std::string& model_name() const;
+  void set_model_name(const std::string& value);
+  void set_model_name(std::string&& value);
+  void set_model_name(const char* value);
+  void set_model_name(const char* value, size_t size);
+  std::string* mutable_model_name();
+  std::string* release_model_name();
+  void set_allocated_model_name(std::string* model_name);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_model_name();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_model_name(
+      std::string* model_name);
+  private:
+  const std::string& _internal_model_name() const;
+  void _internal_set_model_name(const std::string& value);
+  std::string* _internal_mutable_model_name();
+  public:
+
+  // bytes data = 6;
+  void clear_data();
+  const std::string& data() const;
+  void set_data(const std::string& value);
+  void set_data(std::string&& value);
+  void set_data(const char* value);
+  void set_data(const void* value, size_t size);
+  std::string* mutable_data();
+  std::string* release_data();
+  void set_allocated_data(std::string* data);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_data();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_data(
+      std::string* data);
+  private:
+  const std::string& _internal_data() const;
+  void _internal_set_data(const std::string& value);
+  std::string* _internal_mutable_data();
+  public:
+
+  // uint64 model_size = 3;
+  void clear_model_size();
+  ::PROTOBUF_NAMESPACE_ID::uint64 model_size() const;
+  void set_model_size(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_model_size() const;
+  void _internal_set_model_size(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 model_piece_count = 4;
+  void clear_model_piece_count();
+  ::PROTOBUF_NAMESPACE_ID::uint64 model_piece_count() const;
+  void set_model_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_model_piece_count() const;
+  void _internal_set_model_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 model_piece_no = 5;
+  void clear_model_piece_no();
+  ::PROTOBUF_NAMESPACE_ID::uint64 model_piece_no() const;
+  void set_model_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_model_piece_no() const;
+  void _internal_set_model_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:taskProto.pbGetModel)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr task_id_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr model_name_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr data_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 model_size_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 model_piece_count_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 model_piece_no_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_protobuf_2ftaskProto_2eproto;
 };
@@ -2655,9 +3062,398 @@ inline void pbVideoInfo::unsafe_arena_set_allocated_data(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbVideoInfo.data)
 }
 
+// -------------------------------------------------------------------
+
+// pbRefreashList
+
+// repeated string task_id = 1;
+inline int pbRefreashList::_internal_task_id_size() const {
+  return task_id_.size();
+}
+inline int pbRefreashList::task_id_size() const {
+  return _internal_task_id_size();
+}
+inline void pbRefreashList::clear_task_id() {
+  task_id_.Clear();
+}
+inline std::string* pbRefreashList::add_task_id() {
+  // @@protoc_insertion_point(field_add_mutable:taskProto.pbRefreashList.task_id)
+  return _internal_add_task_id();
+}
+inline const std::string& pbRefreashList::_internal_task_id(int index) const {
+  return task_id_.Get(index);
+}
+inline const std::string& pbRefreashList::task_id(int index) const {
+  // @@protoc_insertion_point(field_get:taskProto.pbRefreashList.task_id)
+  return _internal_task_id(index);
+}
+inline std::string* pbRefreashList::mutable_task_id(int index) {
+  // @@protoc_insertion_point(field_mutable:taskProto.pbRefreashList.task_id)
+  return task_id_.Mutable(index);
+}
+inline void pbRefreashList::set_task_id(int index, const std::string& value) {
+  // @@protoc_insertion_point(field_set:taskProto.pbRefreashList.task_id)
+  task_id_.Mutable(index)->assign(value);
+}
+inline void pbRefreashList::set_task_id(int index, std::string&& value) {
+  // @@protoc_insertion_point(field_set:taskProto.pbRefreashList.task_id)
+  task_id_.Mutable(index)->assign(std::move(value));
+}
+inline void pbRefreashList::set_task_id(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  task_id_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:taskProto.pbRefreashList.task_id)
+}
+inline void pbRefreashList::set_task_id(int index, const char* value, size_t size) {
+  task_id_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:taskProto.pbRefreashList.task_id)
+}
+inline std::string* pbRefreashList::_internal_add_task_id() {
+  return task_id_.Add();
+}
+inline void pbRefreashList::add_task_id(const std::string& value) {
+  task_id_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:taskProto.pbRefreashList.task_id)
+}
+inline void pbRefreashList::add_task_id(std::string&& value) {
+  task_id_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:taskProto.pbRefreashList.task_id)
+}
+inline void pbRefreashList::add_task_id(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  task_id_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:taskProto.pbRefreashList.task_id)
+}
+inline void pbRefreashList::add_task_id(const char* value, size_t size) {
+  task_id_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:taskProto.pbRefreashList.task_id)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+pbRefreashList::task_id() const {
+  // @@protoc_insertion_point(field_list:taskProto.pbRefreashList.task_id)
+  return task_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+pbRefreashList::mutable_task_id() {
+  // @@protoc_insertion_point(field_mutable_list:taskProto.pbRefreashList.task_id)
+  return &task_id_;
+}
+
+// -------------------------------------------------------------------
+
+// pbGetModel
+
+// string task_id = 1;
+inline void pbGetModel::clear_task_id() {
+  task_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& pbGetModel::task_id() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbGetModel.task_id)
+  return _internal_task_id();
+}
+inline void pbGetModel::set_task_id(const std::string& value) {
+  _internal_set_task_id(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbGetModel.task_id)
+}
+inline std::string* pbGetModel::mutable_task_id() {
+  // @@protoc_insertion_point(field_mutable:taskProto.pbGetModel.task_id)
+  return _internal_mutable_task_id();
+}
+inline const std::string& pbGetModel::_internal_task_id() const {
+  return task_id_.Get();
+}
+inline void pbGetModel::_internal_set_task_id(const std::string& value) {
+  
+  task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void pbGetModel::set_task_id(std::string&& value) {
+  
+  task_id_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:taskProto.pbGetModel.task_id)
+}
+inline void pbGetModel::set_task_id(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:taskProto.pbGetModel.task_id)
+}
+inline void pbGetModel::set_task_id(const char* value,
+    size_t size) {
+  
+  task_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:taskProto.pbGetModel.task_id)
+}
+inline std::string* pbGetModel::_internal_mutable_task_id() {
+  
+  return task_id_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* pbGetModel::release_task_id() {
+  // @@protoc_insertion_point(field_release:taskProto.pbGetModel.task_id)
+  return task_id_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void pbGetModel::set_allocated_task_id(std::string* task_id) {
+  if (task_id != nullptr) {
+    
+  } else {
+    
+  }
+  task_id_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), task_id,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:taskProto.pbGetModel.task_id)
+}
+inline std::string* pbGetModel::unsafe_arena_release_task_id() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:taskProto.pbGetModel.task_id)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return task_id_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void pbGetModel::unsafe_arena_set_allocated_task_id(
+    std::string* task_id) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (task_id != nullptr) {
+    
+  } else {
+    
+  }
+  task_id_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      task_id, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbGetModel.task_id)
+}
+
+// string model_name = 2;
+inline void pbGetModel::clear_model_name() {
+  model_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& pbGetModel::model_name() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbGetModel.model_name)
+  return _internal_model_name();
+}
+inline void pbGetModel::set_model_name(const std::string& value) {
+  _internal_set_model_name(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbGetModel.model_name)
+}
+inline std::string* pbGetModel::mutable_model_name() {
+  // @@protoc_insertion_point(field_mutable:taskProto.pbGetModel.model_name)
+  return _internal_mutable_model_name();
+}
+inline const std::string& pbGetModel::_internal_model_name() const {
+  return model_name_.Get();
+}
+inline void pbGetModel::_internal_set_model_name(const std::string& value) {
+  
+  model_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void pbGetModel::set_model_name(std::string&& value) {
+  
+  model_name_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:taskProto.pbGetModel.model_name)
+}
+inline void pbGetModel::set_model_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  model_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:taskProto.pbGetModel.model_name)
+}
+inline void pbGetModel::set_model_name(const char* value,
+    size_t size) {
+  
+  model_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:taskProto.pbGetModel.model_name)
+}
+inline std::string* pbGetModel::_internal_mutable_model_name() {
+  
+  return model_name_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* pbGetModel::release_model_name() {
+  // @@protoc_insertion_point(field_release:taskProto.pbGetModel.model_name)
+  return model_name_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void pbGetModel::set_allocated_model_name(std::string* model_name) {
+  if (model_name != nullptr) {
+    
+  } else {
+    
+  }
+  model_name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), model_name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:taskProto.pbGetModel.model_name)
+}
+inline std::string* pbGetModel::unsafe_arena_release_model_name() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:taskProto.pbGetModel.model_name)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return model_name_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void pbGetModel::unsafe_arena_set_allocated_model_name(
+    std::string* model_name) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (model_name != nullptr) {
+    
+  } else {
+    
+  }
+  model_name_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      model_name, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbGetModel.model_name)
+}
+
+// uint64 model_size = 3;
+inline void pbGetModel::clear_model_size() {
+  model_size_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbGetModel::_internal_model_size() const {
+  return model_size_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbGetModel::model_size() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbGetModel.model_size)
+  return _internal_model_size();
+}
+inline void pbGetModel::_internal_set_model_size(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  model_size_ = value;
+}
+inline void pbGetModel::set_model_size(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_model_size(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbGetModel.model_size)
+}
+
+// uint64 model_piece_count = 4;
+inline void pbGetModel::clear_model_piece_count() {
+  model_piece_count_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbGetModel::_internal_model_piece_count() const {
+  return model_piece_count_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbGetModel::model_piece_count() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbGetModel.model_piece_count)
+  return _internal_model_piece_count();
+}
+inline void pbGetModel::_internal_set_model_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  model_piece_count_ = value;
+}
+inline void pbGetModel::set_model_piece_count(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_model_piece_count(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbGetModel.model_piece_count)
+}
+
+// uint64 model_piece_no = 5;
+inline void pbGetModel::clear_model_piece_no() {
+  model_piece_no_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbGetModel::_internal_model_piece_no() const {
+  return model_piece_no_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 pbGetModel::model_piece_no() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbGetModel.model_piece_no)
+  return _internal_model_piece_no();
+}
+inline void pbGetModel::_internal_set_model_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  model_piece_no_ = value;
+}
+inline void pbGetModel::set_model_piece_no(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_model_piece_no(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbGetModel.model_piece_no)
+}
+
+// bytes data = 6;
+inline void pbGetModel::clear_data() {
+  data_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& pbGetModel::data() const {
+  // @@protoc_insertion_point(field_get:taskProto.pbGetModel.data)
+  return _internal_data();
+}
+inline void pbGetModel::set_data(const std::string& value) {
+  _internal_set_data(value);
+  // @@protoc_insertion_point(field_set:taskProto.pbGetModel.data)
+}
+inline std::string* pbGetModel::mutable_data() {
+  // @@protoc_insertion_point(field_mutable:taskProto.pbGetModel.data)
+  return _internal_mutable_data();
+}
+inline const std::string& pbGetModel::_internal_data() const {
+  return data_.Get();
+}
+inline void pbGetModel::_internal_set_data(const std::string& value) {
+  
+  data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void pbGetModel::set_data(std::string&& value) {
+  
+  data_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:taskProto.pbGetModel.data)
+}
+inline void pbGetModel::set_data(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:taskProto.pbGetModel.data)
+}
+inline void pbGetModel::set_data(const void* value,
+    size_t size) {
+  
+  data_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:taskProto.pbGetModel.data)
+}
+inline std::string* pbGetModel::_internal_mutable_data() {
+  
+  return data_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* pbGetModel::release_data() {
+  // @@protoc_insertion_point(field_release:taskProto.pbGetModel.data)
+  return data_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void pbGetModel::set_allocated_data(std::string* data) {
+  if (data != nullptr) {
+    
+  } else {
+    
+  }
+  data_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), data,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:taskProto.pbGetModel.data)
+}
+inline std::string* pbGetModel::unsafe_arena_release_data() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:taskProto.pbGetModel.data)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return data_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void pbGetModel::unsafe_arena_set_allocated_data(
+    std::string* data) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (data != nullptr) {
+    
+  } else {
+    
+  }
+  data_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      data, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:taskProto.pbGetModel.data)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

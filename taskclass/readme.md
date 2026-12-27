@@ -12,9 +12,9 @@ state	INTEGER	任务状态机标识	0：排队等待
 input_type	INTEGER	输入数据类型	0：图片序列
                                     1：视频文件（需要 FFmpeg 抽帧）
 sample_interval	INTEGER	视频抽帧间隔，单位：秒；图片输入模式下该字段无业务作用	≥0，图片任务固定填 0
-quality_level	INTEGER	重建质量档位，控制 COLMAP 重建参数	0：低质量（快速调试）
-                                                            1：中等质量（默认）
-                                                            2：高质量（稠密重建，耗时久）
+quality_level	INTEGER	重建质量档位，控制 COLMAP 重建参数	1：低质量（快速调试）
+                                                            2：中等质量（默认）
+                                                            3：高质量（稠密重建，耗时久）
 input_dir	TEXT	原始上传文件目录，存放客户端上传原图 / 原视频，只读，预处理不会修改该目录内容	WSL 绝对路径
 work_dir	TEXT	预处理工作目录，存放抽帧图像、清晰度筛选后的合格图像，作为 COLMAP 的输入源	WSL 绝对路径
 result_dir	TEXT	重建结果输出目录，保存稀疏点云、稠密点云、OBJ/PLY 模型文件，客户端从该目录下载结果	WSL 绝对路径

@@ -30,6 +30,24 @@ epollserver::epollserver(int PORT)
 
     epoll_ctl(m_epfd,EPOLL_CTL_ADD,m_listenfd,&ev);
 
+    if(0!=pthread_create(&m_waiThreadPtid,nullptr,recyclePid,this))
+    {
+        _exit(0);
+    }
+
+}
+
+void* epollserver::recyclePid(void* argc)
+{
+    epollserver* epserv=reinterpret_cast<epollserver*>(argc);
+    while(true){
+        sleep(10);
+        pid_t wtp;
+        while((wtp=waitpid(-1,nullptr,WNOHANG))>0)
+        {
+
+        }
+    }
 }
 
 epollserver::~epollserver()
@@ -60,7 +78,7 @@ void epollserver::connectNewclient()
 
         this->recvSMlock.lock();
         recvStatemechain rr{};
-        rr.fullsize=sizeof(int);
+        rr.fullsize=sizeof(uint);
         rr.buf.clear();
         rr.ifFullHead=false;
         this->umRecvStatMechain[cfd]=rr;
@@ -71,10 +89,15 @@ void epollserver::connectNewclient()
         char ipbuf[INET_ADDRSTRLEN];
         inet_ntop(AF_INET, &caddr.sin_addr, ipbuf, INET_ADDRSTRLEN); 
         std::cout<<" 客户端："<<ipbuf<<"连接成功!"<<std::endl;
+
+        taskProto::PbMsgpackage pkage;
+        pkage.set_data("hello client");
+        pkage.set_msgtype(taskProto::PbMsgType::TASK_SUBMIT_FINISH);
+        this->sendToClient(cfd,pkage);
     } 
 }
 
-TaskInfo epollserver::messageTaskinfoToTaskinfo(taskProto::PbTaskInfo& pbti)
+TaskInfo epollserver::messageTaskinfoToTaskinfo(const taskProto::PbTaskInfo& pbti)
 {
     TaskInfo t{};
     t.task_id=pbti.task_id();
@@ -91,12 +114,13 @@ TaskInfo epollserver::messageTaskinfoToTaskinfo(taskProto::PbTaskInfo& pbti)
     t.finish_time=pbti.finish_time();
     t.err_msg=pbti.err_msg();
 
-    return TaskInfo{};
+    return t;
 }
 
-taskProto::PbTaskInfo epollserver::taskinfoToMessageTaskinfo(TaskInfo& tttt)
+taskProto::PbTaskInfo epollserver::taskinfoToMessageTaskinfo(const TaskInfo& tttt)
 {
     taskProto::PbTaskInfo pbt{};
+    pbt.set_task_id(tttt.task_id);
     pbt.set_state(tttt.state);
     pbt.set_input_type(tttt.input_type);
     pbt.set_sample_interval(tttt.sample_interval);
@@ -127,6 +151,43 @@ bool epollserver::clientExit(int cfd)
 
     std::cout<<"客户端："<<cfd<<"  退出\n";
     return true;
+}
+
+void epollserver::coutTaskInfo(const TaskInfo &t)
+{
+    std::cout << "===== TaskInfo =====" << std::endl;
+    std::cout << "task_id        : " << t.task_id        << std::endl;
+    std::cout << "state          : " << t.state          << std::endl;
+    std::cout << "input_type     : " << t.input_type     << std::endl;
+    std::cout << "sample_interval: " << t.sample_interval<< std::endl;
+    std::cout << "quality_level  : " << t.quality_level  << std::endl;
+    std::cout << "input_dir      : " << t.input_dir      << std::endl;
+    std::cout << "work_dir       : " << t.work_dir       << std::endl;
+    std::cout << "result_dir     : " << t.result_dir     << std::endl;
+    std::cout << "log_file_path  : " << t.log_file_path  << std::endl;
+    std::cout << "create_time    : " << t.create_time    << std::endl;
+    std::cout << "finish_time    : " << t.finish_time    << std::endl;
+    std::cout << "err_msg        : " << t.err_msg        << std::endl;
+    std::cout << "====================" << std::endl;
+}
+
+void epollserver::coutMessageTaskInfo(const taskProto::PbTaskInfo &ttt)
+{
+    TaskInfo t=messageTaskinfoToTaskinfo(ttt);
+    std::cout << "===== messageTaskInfo =====" << std::endl;
+    std::cout << "task_id        : " << t.task_id        << std::endl;
+    std::cout << "state          : " << t.state          << std::endl;
+    std::cout << "input_type     : " << t.input_type     << std::endl;
+    std::cout << "sample_interval: " << t.sample_interval<< std::endl;
+    std::cout << "quality_level  : " << t.quality_level  << std::endl;
+    std::cout << "input_dir      : " << t.input_dir      << std::endl;
+    std::cout << "work_dir       : " << t.work_dir       << std::endl;
+    std::cout << "result_dir     : " << t.result_dir     << std::endl;
+    std::cout << "log_file_path  : " << t.log_file_path  << std::endl;
+    std::cout << "create_time    : " << t.create_time    << std::endl;
+    std::cout << "finish_time    : " << t.finish_time    << std::endl;
+    std::cout << "err_msg        : " << t.err_msg        << std::endl;
+    std::cout << "====================" << std::endl;
 }
 
 void epollserver::epollCtlModOneshot(int cfd)
@@ -162,6 +223,27 @@ void epollserver::eventLoop()
                 m_pool.add_task_auto_working(task);
             }
         }
+
+        while(!m_queRecon.empty())
+        {
+            m_reconLock.lock();
+            reconclass currRecon=m_queRecon.front();
+            m_queRecon.pop();
+            m_reconLock.unlock();
+
+            pid_t pid=fork();
+            if(pid<0)
+            {
+                log::getInstance()->writeLog("error:recon child thread");
+                return;
+            }
+            if(pid==0)
+            {
+                bool ok=currRecon.run();
+                _exit(ok?0:1);
+            }
+        }
+
     }
 }
 
@@ -177,10 +259,10 @@ void epollserver::recvDataTask(void* argc)
     epserver->recvSMlock.unlock();
     while(true)
     {
-        char cabuf[4096];
-        int remain=statmechain.fullsize-statmechain.buf.size();
-        ssize_t n=recv(cfd,cabuf,std::min(remain,4096),0);
-        std::cout<<"\nremain:"<<remain<<std::endl;
+        char cabuf[MAXPIECESIZE];
+        uint64_t remain=statmechain.fullsize-statmechain.buf.size();
+        ssize_t n=recv(cfd,cabuf,remain>MAXPIECESIZE?MAXPIECESIZE:remain,0);
+        //std::cout<<"remain:"<<remain<<std::endl;
         if(n>0)
         {
             statmechain.buf.append(cabuf,n);
@@ -189,9 +271,7 @@ void epollserver::recvDataTask(void* argc)
                 int bagsize;
                 memcpy(&bagsize,statmechain.buf.data(),sizeof(int));
                 
-                log::getInstance()->writeLog("netbagsize148:"+std::to_string(bagsize));
                 bagsize=ntohl(bagsize);
-                log::getInstance()->writeLog("hostbagsize150:"+std::to_string(bagsize));
                 
                 statmechain.buf.clear();
                 statmechain.fullsize=bagsize;
@@ -206,6 +286,10 @@ void epollserver::recvDataTask(void* argc)
                     statmechain.buf.clear();
                     statmechain.fullsize=sizeof(int);
                     log::getInstance()->writeLog("msgpackage parse failed");
+
+                    statmechain.buf.clear();
+                    statmechain.fullsize=sizeof(uint);
+                    statmechain.ifFullHead=false;
                     continue;
                 }
                 taskfuncArgc* tf=new  taskfuncArgc();
@@ -219,7 +303,7 @@ void epollserver::recvDataTask(void* argc)
                 epserver->m_pool.add_task_auto_working(task);
 
                 statmechain.buf.clear();
-                statmechain.fullsize=sizeof(int);
+                statmechain.fullsize=sizeof(uint);
                 statmechain.ifFullHead=false;
             }
 
@@ -248,8 +332,8 @@ void epollserver::sendToClient(int cfd,taskProto::PbMsgpackage& pkage)
     umSendLocker[cfd].lock();
     std::string bagfull;
     std::string str=pkage.SerializeAsString();
-    const uint32_t pkageFull=str.size();
-    uint32_t netHead=htonl(pkageFull);
+    const uint pkageFull=str.size();
+    uint netHead=htonl(pkageFull);
     bagfull.append(reinterpret_cast<const char *>(&netHead),sizeof(netHead));
     bagfull+=str;
 
@@ -307,7 +391,9 @@ void epollserver::task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver 
         return;
     }
     //创建好任务id
+    std::cout<<tsinfo.quality_level()<<std::endl;
     TaskInfo t=epserver->messageTaskinfoToTaskinfo(tsinfo);
+// this->coutTaskInfo(t);
     time_t now=time(NULL);
     tm* tm=localtime(&now);
     char buf[32];
@@ -328,21 +414,21 @@ void epollserver::task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver 
     }
 
     std::string taskInputPath="./taskResource/"+t.task_id+"/upload";
-    if(0!=mkdir(tasMainPath.c_str(),0755))
+    if(0!=mkdir(taskInputPath.c_str(),0755))
     {
         log::getInstance()->writeLog("mkdir inputPath:failed "+t.task_id);
         return;
     }
 
     std::string taskTempPath="./taskResource/"+t.task_id+"/temp";
-    if(0!=mkdir(tasMainPath.c_str(),0755))
+    if(0!=mkdir(taskTempPath.c_str(),0755))
     {
         log::getInstance()->writeLog("mkdir TempPath :failed "+t.task_id);
         return;
     }
 
     std::string taskOutPath="./taskResource/"+t.task_id+"/output";
-    if(0!=mkdir(tasMainPath.c_str(),0755))
+    if(0!=mkdir(taskOutPath.c_str(),0755))
     {
         log::getInstance()->writeLog("mkdir outPath:failed "+t.task_id);
         return;
@@ -455,9 +541,107 @@ void epollserver::recvVideo(int cfd,taskProto::PbMsgpackage pkage,epollserver *e
     close(wfd);
 }
 
+void epollserver::refreash_list(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
+{
+    std::vector<TaskInfo> allTask=m_sqlite.getAllTask();
+    taskProto::pbRefreashList final{};
+    taskProto::PbMsgType msgType=pkage.msgtype();
+    for(auto &obj:allTask)
+    {
+        if(msgType==taskProto::PbMsgType::REFREASH_TASK0_LIST_REQ&&obj.state==taskState::TASK_WAITING)
+            final.add_task_id(obj.task_id);
+        else if(msgType==taskProto::PbMsgType::REFREASH_MODEL_LIST_REQ&&obj.state==taskState::TASK_FINISH)
+            final.add_task_id(obj.task_id);
+    }
+    taskProto::PbMsgpackage repPkage;
+    if(msgType==taskProto::PbMsgType::REFREASH_TASK0_LIST_REQ)
+        repPkage.set_msgtype(taskProto::PbMsgType::REFREASH_TASK0_LIST_RESP);
+    else if(msgType==taskProto::PbMsgType::REFREASH_MODEL_LIST_REQ)
+        repPkage.set_msgtype(taskProto::PbMsgType::REFREASH_MODEL_LIST_RESP);
+    repPkage.set_data(final.SerializePartialAsString());
+    sendToClient(cfd,repPkage);
+}
+
 void epollserver::task_submit_finish(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
 {   
+    sleep(1);
+    std::string task_id=pkage.data();
+    TaskInfo tinf=m_sqlite.selectById(task_id);
+    reconclass recon(tinf);
+    m_reconLock.lock();
+    m_queRecon.push(recon);
+    m_reconLock.unlock();
+    if(false==m_sqlite.updateTaskInfo(task_id,taskState::TASK_WORKING,std::string{""},std::string{""}))
+    {
+        log::getInstance()->writeLog("failed change state taskid:"+task_id);
+        return;
+    }
+}
+
+void epollserver::get_model_req(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver)
+{
+    std::string task_id=pkage.data();
+    TaskInfo tinfo=epserver->m_sqlite.selectById(task_id);
+    std::string modelPath=tinfo.result_dir+"/model.PLY";
+    int opfd=0;
+    if((opfd=open(modelPath.c_str(),O_RDONLY))<=0)
+    {
+        log::getInstance()->writeLog("error: open model file"+modelPath);
+        return;
+    }
+
+    struct stat sta;
+    fstat(opfd,&sta);
+    uint64_t fullsize=sta.st_size;
+    uint64_t piece_count=fullsize/MAXPIECESIZE;
+    if(fullsize%MAXPIECESIZE!=0)
+        piece_count++;
+
+    taskProto::PbMsgpackage retpkage;
+    retpkage.set_msgtype(taskProto::PbMsgType::GET_MODEL_RESP);
+
+    taskProto::pbGetModel modelPiece;
+    modelPiece.set_task_id(task_id);
+    modelPiece.set_model_name("model.PLY");
+    modelPiece.set_model_size(fullsize);
+    modelPiece.set_model_piece_count(piece_count);
     
+    int offs=0;
+    for(int i=0;i<piece_count;++i)
+    {
+        char buf[MAXPIECESIZE];
+        uint need=MAXPIECESIZE;
+        if(i==piece_count-1)
+            need=fullsize%MAXPIECESIZE;
+
+        uint hasread=0;
+        while(hasread<need)
+        {
+            uint remain=need-hasread;
+            int n=read(opfd,buf+hasread,remain);
+            if(n<=0)
+            {
+                return;
+            }
+            else
+                hasread+=n;
+        }
+
+        modelPiece.clear_data();
+        modelPiece.clear_model_piece_no();
+        modelPiece.set_model_piece_no(i+1);
+        modelPiece.set_data(buf,hasread);
+
+        retpkage.set_data(modelPiece.SerializePartialAsString());
+        epserver->sendToClient(cfd,retpkage);
+    }
+    close(opfd);
+
+    taskProto::PbMsgpackage finpkage;
+    finpkage.set_msgtype(taskProto::PbMsgType::Get_MODEL_FINISH);
+    finpkage.set_data(modelPiece.SerializePartialAsString());
+    epserver->sendToClient(cfd,finpkage);
+
 }
 
 void epollserver::recvInfoHandle(void* argc)
@@ -470,7 +654,7 @@ void epollserver::recvInfoHandle(void* argc)
     
     delete ptrtfa;
     ptrtfa=nullptr;
-    
+
     switch(pkage.msgtype())
     {
         case taskProto::PbMsgType::TASK_SUBMIT_REQ:
@@ -482,8 +666,15 @@ void epollserver::recvInfoHandle(void* argc)
         case  taskProto::PbMsgType::VIDEO_SEND_REQ:
             epserver->recvVideo(cfd,pkage,epserver);
             break;
+        case taskProto::PbMsgType::REFREASH_TASK0_LIST_REQ:
+        case taskProto::PbMsgType::REFREASH_MODEL_LIST_REQ:
+            epserver->refreash_list(cfd,pkage,epserver);
+            break;
         case taskProto::PbMsgType::TASK_SUBMIT_FINISH:
             epserver->task_submit_finish(cfd,pkage,epserver);
+            break;
+        case taskProto::PbMsgType::GET_MODEL_REQ:
+            epserver->get_model_req(cfd,pkage,epserver);
             break;
         default:
             log::getInstance()->writeLog("no such messagetype");

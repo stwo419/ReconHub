@@ -3,6 +3,8 @@
 #include<iostream>
 #include <netinet/in.h>
 #include<stdio.h>
+#include<mutex>
+#include<queue>
 #include<fcntl.h>
 #include<unistd.h>
 #include <sys/stat.h>
@@ -10,6 +12,7 @@
 #include"./threadpool/threadPool.h"
 #include"./sqliteclass/sqlclass.h"
 #include"./protobuf/protobuf/taskProto.pb.h"
+#include"./recon/reconclass.h"
 #include <arpa/inet.h>
 #include<map>
 #include<sys/types.h>
@@ -51,6 +54,7 @@ void epollCtlModOneshot(int cfd);
 //任务函数
     static void recvDataTask(void* argc);
     static void recvInfoHandle(void* argc);
+    static void* recyclePid(void* argc);
     void sendToClient(int cfd,taskProto::PbMsgpackage& pkage);
     bool pwriteFull(int wfd,const std::string &data,const off_t &offset);
 
@@ -58,12 +62,20 @@ void epollCtlModOneshot(int cfd);
     void task_submit(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
     void recvPhoto(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);    
     void recvVideo(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);    
+    void refreash_list(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
+
     void task_submit_finish(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
-   
-    TaskInfo messageTaskinfoToTaskinfo(taskProto::PbTaskInfo& pbti);
-    taskProto::PbTaskInfo taskinfoToMessageTaskinfo(TaskInfo& tttt);
+    void get_model_req(int cfd,taskProto::PbMsgpackage pkage,epollserver *epserver);
+
+
+
+    TaskInfo messageTaskinfoToTaskinfo(const taskProto::PbTaskInfo& pbti);
+    taskProto::PbTaskInfo taskinfoToMessageTaskinfo(const TaskInfo& tttt);
     bool clientExit(int cfd);
-    
+
+    void coutTaskInfo(const TaskInfo &t);
+    void coutMessageTaskInfo(const taskProto::PbTaskInfo &ttt);
+
 private:
     int m_listenfd;
     int m_epfd;
@@ -78,4 +90,8 @@ private:
     lockclass recvSMlock;
     std::unordered_map<int,recvStatemechain> umRecvStatMechain;
     std::unordered_map<int,lockclass> umSendLocker;
+//重建的任务队列   用子进程重建
+    std::queue<reconclass> m_queRecon;
+    lockclass m_reconLock;
+    pthread_t m_waiThreadPtid;
 };

@@ -13,8 +13,8 @@ public:
 
     bool createTaskInfo(TaskInfo& task);
     
-    bool updateTaskInfo(std::string& task_id,int& state,
-                        std::string& finish_time,std::string& err_msg);
+    bool updateTaskInfo(const std::string& task_id,const int&& state,
+                        const std::string& finish_time,const std::string& err_msg);
 
     TaskInfo selectById(const std::string &task_id);
 

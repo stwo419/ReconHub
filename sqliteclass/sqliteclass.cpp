@@ -17,7 +17,7 @@ sqliteclass::sqliteclass()
         "state           INTEGER NOT NULL CHECK(state IN (0,1,2,3)),"
         "input_type      INTEGER NOT NULL CHECK(input_type IN (0,1)),"
         "sample_interval INTEGER NOT NULL DEFAULT 0,"
-        "quality_level   INTEGER NOT NULL DEFAULT 1 CHECK(quality_level IN (0,1,2)),"
+        "quality_level   INTEGER NOT NULL DEFAULT 1 CHECK(quality_level IN (1,2,3)),"
         "input_dir       TEXT NOT NULL,"
         "work_dir        TEXT NOT NULL,"
         "result_dir      TEXT NOT NULL,"
@@ -55,17 +55,17 @@ bool sqliteclass::createTaskInfo(TaskInfo& task)
     std::string err_msg=task.err_msg;
     if(state!=0)
     {
-        log::getInstance()->writeLog("Failed sqlite3 insert task: state override");
+        log::getInstance()->writeLog("Failed sqlite3 insert task: state override  "+std::to_string(state));
         return false;
     }
     if(input_type!=0&&input_type!=1)
     {
-        log::getInstance()->writeLog("Failed sqlite3 insert task: input_type override");
+        log::getInstance()->writeLog("Failed sqlite3 insert task: input_type override  "+std::to_string(input_type));
         return false;
     }
     if(quality_level<1||quality_level>3)
     {
-        log::getInstance()->writeLog("Failed sqlite3 insert task: quality_level override");
+        log::getInstance()->writeLog("Failed sqlite3 insert task: quality_level override  "+std::to_string(quality_level));
         return false;
     }
     
@@ -118,8 +118,8 @@ bool sqliteclass::createTaskInfo(TaskInfo& task)
     }
 }
 
-bool sqliteclass::updateTaskInfo(std::string& task_id,int& state,
-                        std::string& finish_time,std::string& err_msg)
+bool sqliteclass::updateTaskInfo(const std::string& task_id,const int&& state,
+                        const std::string& finish_time,const std::string& err_msg)
 {
     if(state<0||state>3)
     {

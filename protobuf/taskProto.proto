@@ -11,6 +11,13 @@ enum PbMsgType
     PHOTO_SEND_REQ=2;       //message pbPhotoInfo 
     VIDEO_SEND_REQ=3;       //message pbVideoInfo
     TASK_SUBMIT_FINISH=4;
+    REFREASH_TASK0_LIST_REQ=5;
+    REFREASH_MODEL_LIST_REQ=6;
+    REFREASH_TASK0_LIST_RESP=7;
+    REFREASH_MODEL_LIST_RESP=8;
+    GET_MODEL_REQ=9;
+    GET_MODEL_RESP=10;
+    Get_MODEL_FINISH=11;
 }
 
 message PbMsgpackage
@@ -56,5 +63,20 @@ message pbVideoInfo
     uint64 video_size=3;    //整个视频大小
     uint64 video_piece_count=4; //单片视频最大为4096个byte
     uint64 video_piece_no=5;
+    bytes  data=6;
+}
+
+message pbRefreashList
+{
+    repeated string task_id=1;
+}
+
+message pbGetModel
+{
+    string task_id=1;
+    string model_name=2;
+    uint64 model_size=3;    //整个视频大小
+    uint64 model_piece_count=4; //单片视频最大为4096个byte
+    uint64 model_piece_no=5;
     bytes  data=6;
 }

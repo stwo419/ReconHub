@@ -1,12 +1,20 @@
 #pragma once
 #include<string>
 
+const int MAXPIECESIZE=4096;
+
 enum taskState
 {
     TASK_WAITING=0,
-    TASK_WORKING=0,
-    TASK_FINISH=0,
-    TASK_ERROR=0
+    TASK_WORKING=1,
+    TASK_FINISH=2,
+    TASK_ERROR=3
+};
+
+enum INPUTTYPE
+{
+    PHOTO=0,
+    VEDIO=1
 };
 
 struct TaskInfo
