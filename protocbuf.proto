@@ -1,0 +1,82 @@
+// 1. 指定使用 proto3 语法，必须是文件的第一行非注释内容
+syntax = "proto3";
+
+// 2. 声明包名（命名空间），避免不同项目的命名冲突
+package taskProto;
+
+enum PbMsgType
+{
+    TASK_SUBMIT_REQ=0;      //message PbTaskInfo
+    TASK_SUBMIT_RESP=1; 
+    PHOTO_SEND_REQ=2;       //message pbPhotoInfo 
+    VIDEO_SEND_REQ=3;       //message pbVideoInfo
+    TASK_SUBMIT_FINISH=4;
+    REFREASH_TASK0_LIST_REQ=5;
+    REFREASH_MODEL_LIST_REQ=6;
+    REFREASH_TASK0_LIST_RESP=7;
+    REFREASH_MODEL_LIST_RESP=8;
+    GET_MODEL_REQ=9;
+    GET_MODEL_RESP=10;
+    Get_MODEL_FINISH=11;
+}
+
+message PbMsgpackage
+{
+    PbMsgType msgtype=1;
+    bytes data=2; 
+}
+
+message PbTaskInfo      
+{
+    string task_id=1;
+    int32 state=2;
+    int32 input_type=3;
+    int32 sample_interval=4;
+    int32 quality_level=5;
+
+    string input_dir=6;
+    string work_dir=7;
+    string result_dir=8;
+    string log_file_path=9;
+
+    string create_time=10;
+    string finish_time=11;
+    string err_msg=12;
+}
+
+message pbPhotoInfo 
+{
+    string task_id=1;
+    string photo_name=2;
+    uint32 photo_size=3;    //整张图片大小
+    uint32 photo_count=4;
+    uint32 photo_no=5;
+    uint32 photo_piece_count=6; //单片图片最大为4096个byte
+    uint32 photo_piece_no=7;
+    bytes  data=8;
+}
+
+message pbVideoInfo
+{
+    string task_id=1;
+    string video_name=2;
+    uint64 video_size=3;    //整个视频大小
+    uint64 video_piece_count=4; //单片视频最大为4096个byte
+    uint64 video_piece_no=5;
+    bytes  data=6;
+}
+
+message pbRefreashList
+{
+    repeated string task_id=1;
+}
+
+message pbGetModel
+{
+    string task_id=1;
+    string model_name=2;
+    uint64 model_size=3;    //整个视频大小
+    uint64 model_piece_count=4; //单片视频最大为4096个byte
+    uint64 model_piece_no=5;
+    bytes  data=6;
+}
