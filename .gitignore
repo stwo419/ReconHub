@@ -2,3 +2,4 @@ build*
 .vscode
 epollHelpDocument.txt
 protobuf/protobuf
+taskResource
